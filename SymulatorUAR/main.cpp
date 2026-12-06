@@ -3,7 +3,7 @@
 #include <QApplication>
 
 
-// TU includy:
+
 #include <iostream>
 #include <iomanip>
 #include "ModelARX.h"

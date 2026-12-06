@@ -1,89 +1,49 @@
 #pragma once
-#include <memory>
+
+#include <optional>;
 
 
 class Generator {
-protected:
-	double m_amplituda = 1.0;
-	int m_probki = 200; 
-	double m_skladowaStala = 0.0;
-	int m_krok = 0;
-    Generator(double amplituda, int okres, double stala) {
-		setAmplituda(amplituda);
-		setProbki(okres);
-		setSkladowa(stala);
+public:
+
+	enum class Typ {
+		sinus, prostokat
+	};
+
+	struct Dane{
+		double amplituda;
+		int probki;
+		double skladowaStala;
+		std::optional<double> wypelnienie;
+		Typ typ;
 	};
 
 	
-
+	
+private:
+	Dane m_dane{1.0,200,0.0,0.5,Typ::prostokat};
+	int krok = 0;
+public:
+	double generujSygnal();
 
 	Generator() = default;
-	Generator(Generator&& generator) = default;
-	Generator& operator=(Generator&& generator) = default;
-public:
-	virtual ~Generator() = default;
-	virtual double generujSygnal() = 0;
-
-	void setAmplituda(double amplituda);
-	void setProbki(int probka);
-	void setSkladowa(double stala);
 	
-	void setKrok(int krok);
-	int getKrok() const { return m_krok; };
-
-
-	double getAmplituda() const { return m_amplituda; };
-	int getOkres() const { return m_probki; };
-	double getStala() const { return m_skladowaStala; };
-
-	Generator(const Generator& generator) = delete;
-	Generator& operator=(const Generator& generator) = delete;
-
-	enum class TypGeneratora {
-		sinus,prostokat
-	};
-	
-
-	void reset() { m_krok = 0 ;};
-};
-
-
-
-
-class GeneratorProstokatny : public Generator {
-private:
-	double m_wypelnienie = 0.5;
-public:
-	GeneratorProstokatny() = default;
-    GeneratorProstokatny(double amplituda, int okres, double Stala, double wypelnienie) : Generator(amplituda, okres, Stala) {
-		setWypelnienie(wypelnienie);
+	Generator(const Dane& dane) {
+		setGenerator(dane);
 	};
 
-	void setWypelnienie(double wypelnienie);
-	double getWypelnienie() const { return m_wypelnienie; };
+	void setGenerator(const Dane& d);
+	void setTyp(Typ typ);
 
-	double generujSygnal() override;
+
+
+	Dane& getDane() const;
+
+
+	void reset() { krok = 0 ;};
+	
 };
 
-
-class GeneratorSinusoidalny : public Generator {
-
-public:
-	GeneratorSinusoidalny() = default;
-
-    GeneratorSinusoidalny(double amplituda, int okres, double Stala) : Generator(amplituda, okres, Stala) {};
-
-	double generujSygnal() override;
-};
-
-
-
-
-
-
-
-
-
-
+Generator gen({ 1.0, 200, 0.0, 0.5, Generator::Typ::prostokat }); 
 
 

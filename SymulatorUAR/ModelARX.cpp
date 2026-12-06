@@ -1,5 +1,7 @@
 #include "ModelARX.h"
 #include <algorithm>
+#include <optional>
+
 
 ModelARX::ModelARX(std::vector<double> a,std::vector<double> b, int opoznienie, double odchylenie)  {
     setOpoznienie(opoznienie);
