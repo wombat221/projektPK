@@ -2,7 +2,7 @@
 
 
 Uslugi::Uslugi(QObject* parent):
-    QObject(parent),
+    QObject(parent)
 {
     connect(&m_zegar,&ZegarSymulacji::timeout,this, &Uslugi::wykonajKrok);
 }
