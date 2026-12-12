@@ -54,7 +54,7 @@ public:
     double getZaklocenia() const { return m_zaklocenia; }
     std::vector<double> getWspolczynnikiA() const { return m_WspolczynnikiA; }
     std::vector<double> getWspolczynnikiB() const { return m_WspolczynnikiB; }
-    double getOstatnieWyjscie() const { return m_buforWyjscia.empty()  ? throw std::logic_error("brak buforu wyjscia") : m_buforWyjscia[0]; }
+    double getOstatnieWyjscie() const;
 
 private:
     double m_uMin = -10.0;

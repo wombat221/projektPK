@@ -6,10 +6,11 @@
 
 class Testy{
 private:
+	
 
 	struct test_sygnatura {
 		std::string sygnatura;
-		void (*test)();
+		std::function<void()> test;
 	};
 
 

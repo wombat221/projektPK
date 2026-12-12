@@ -112,3 +112,7 @@ void ModelARX::reset() {
     m_buforWejscia.assign(m_buforWejscia.size(), 0.0);
     m_buforWyjscia.assign(m_buforWyjscia.size(), 0.0);
 }
+
+double ModelARX::getOstatnieWyjscie() const {
+    return (!m_buforWyjscia.empty()) ? m_buforWyjscia[0] : throw std::logic_error("brak bufora wyjscia");
+}
