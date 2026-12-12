@@ -23,15 +23,15 @@ ModelARX::ModelARX(std::vector<double> a, std::vector<double> b, int opoznienie,
 }
 
 void ModelARX::setModel(const Dane& d) {
-    double uMin = std::clamp(d.uMin, MIN_U, MAX_U);
-    double uMax = std::clamp(d.uMax, MIN_U, MAX_U);
+    double uMin = std::clamp(d.uMin, Limity::MIN_U, Limity::MAX_U);
+    double uMax = std::clamp(d.uMax, Limity::MIN_U, Limity::MAX_U);
     if (uMin <= uMax) {
         m_uMin = uMin;
         m_uMax = uMax;
     }
 
-    double yMin = std::clamp(d.yMin, MIN_Y, MAX_Y);
-    double yMax = std::clamp(d.yMax, MIN_Y, MAX_Y);
+    double yMin = std::clamp(d.yMin, Limity::MIN_Y, Limity::MAX_Y);
+    double yMax = std::clamp(d.yMax, Limity::MIN_Y, Limity::MAX_Y);
     if (yMin <= yMax) {
         m_yMin = yMin;
         m_yMax = yMax;
@@ -39,13 +39,13 @@ void ModelARX::setModel(const Dane& d) {
 
     m_czyOgraniczenieU = d.czyOgraniczenieU;
     m_czyOgraniczenieY = d.czyOgraniczenieY;
-    m_opoznienie = std::clamp(d.opoznienie, MIN_OPOZNIENIE, MAX_OPOZNIENIE);
-    m_zaklocenia = std::clamp(d.zaklocenia, MIN_ZAKLOCENIA, MAX_ZAKLOCENIA);
+    m_opoznienie = std::clamp(d.opoznienie, Limity::MIN_OPOZNIENIE, Limity::MAX_OPOZNIENIE);
+    m_zaklocenia = std::clamp(d.zaklocenia, Limity::MIN_ZAKLOCENIA, Limity::MAX_ZAKLOCENIA);
 
     if (!d.wspolczynnikiA.empty()) {
         m_WspolczynnikiA = d.wspolczynnikiA;
         for (double& wspA : m_WspolczynnikiA) {
-            wspA = std::clamp(wspA, MIN_WSPOLCZYNNIK, MAX_WSPOLCZYNNIK);
+            wspA = std::clamp(wspA, Limity::MIN_WSPOLCZYNNIK, Limity::MAX_WSPOLCZYNNIK);
         }
         m_buforWyjscia.resize(m_WspolczynnikiA.size(), 0.0);
     }
@@ -53,7 +53,7 @@ void ModelARX::setModel(const Dane& d) {
     if (!d.wspolczynnikiB.empty()) {
         m_WspolczynnikiB = d.wspolczynnikiB;
         for (double& wspB : m_WspolczynnikiB) {
-            wspB = std::clamp(wspB, MIN_WSPOLCZYNNIK, MAX_WSPOLCZYNNIK);
+            wspB = std::clamp(wspB, Limity::MIN_WSPOLCZYNNIK, Limity::MAX_WSPOLCZYNNIK);
         }
     }
     m_buforWejscia.resize(m_WspolczynnikiB.size() + m_opoznienie, 0.0);
