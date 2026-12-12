@@ -5,19 +5,20 @@
 
 class ModelARX {
 public:
-    static constexpr double MIN_U = -100.0;
-    static constexpr double MAX_U = 100.0;
-    static constexpr double MIN_Y = -100.0;
-    static constexpr double MAX_Y = 100.0;
+    struct Limity {
+        static constexpr double MIN_U = -100.0;
+        static constexpr double MAX_U = 100.0;
+        static constexpr double MIN_Y = -100.0;
+        static constexpr double MAX_Y = 100.0;
 
-    static constexpr int MIN_OPOZNIENIE = 1;
-    static constexpr int MAX_OPOZNIENIE = 20;
-    static constexpr double MIN_ZAKLOCENIA = 0.0;
-    static constexpr double MAX_ZAKLOCENIA = 0.1;
+        static constexpr int MIN_OPOZNIENIE = 1;
+        static constexpr int MAX_OPOZNIENIE = 20;
+        static constexpr double MIN_ZAKLOCENIA = 0.0;
+        static constexpr double MAX_ZAKLOCENIA = 0.1;
 
-    static constexpr double MIN_WSPOLCZYNNIK = -2.0;
-    static constexpr double MAX_WSPOLCZYNNIK = 2.0;
-
+        static constexpr double MIN_WSPOLCZYNNIK = -2.0;
+        static constexpr double MAX_WSPOLCZYNNIK = 2.0;
+    };
     struct Dane {
         std::vector<double> wspolczynnikiA;
         std::vector<double> wspolczynnikiB;
@@ -53,7 +54,7 @@ public:
     double getZaklocenia() const { return m_zaklocenia; }
     std::vector<double> getWspolczynnikiA() const { return m_WspolczynnikiA; }
     std::vector<double> getWspolczynnikiB() const { return m_WspolczynnikiB; }
-    double getOstatnieWyjscie() const { return m_buforWyjscia[0]; }
+    double getOstatnieWyjscie() const;
 
 private:
     double m_uMin = -10.0;

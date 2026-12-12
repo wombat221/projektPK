@@ -1,19 +1,8 @@
-#include "mainwindow.h"
-
-#include <QApplication>
-
-
-
-#include <iostream>
-#include <iomanip>
-#include "ModelARX.h"
-#include "RegulatorPID.h"
-#include "ProstyUAR.h"
-#include "Generator.h"
 #include "Uslugi.h"
 
 
 #define MAIN
+#define DEBUG
 
 #ifdef DEBUG
 #include "TestyJednostkowe.h"
@@ -27,6 +16,8 @@ int main()
 
 
 #ifdef MAIN
+#include "mainwindow.h"
+#include <QApplication>
 
 int main(int argc, char* argv[])
 {

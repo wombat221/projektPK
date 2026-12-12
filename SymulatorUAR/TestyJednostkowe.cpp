@@ -558,6 +558,7 @@ void Testy::WykonajTest(const test_sygnatura& testSygnatura) {
 }
 
 void Testy::uruchomWszystkie() {
+	s_poprawneTesty = 0;
 	using clk = std::chrono::steady_clock;
 	const auto start = clk::now();
 	for (auto& test : s_TestyTab) {
