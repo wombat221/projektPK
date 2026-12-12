@@ -2,7 +2,7 @@
 #include <qtimer.h>
 
 class ZegarSymulacji : public QObject{
-    Q_OBJECT;
+    Q_OBJECT
 public:
     struct Limity {
         static constexpr int MIN_INTERWAL_MS = 10;
@@ -21,7 +21,7 @@ public:
     };
 
     ZegarSymulacji() = default;
-    explicit ZegarSymulacji(const Dane& d,QTimer& NowyTimer);
+    explicit ZegarSymulacji(const Dane& d,QObject* Uslugi = nullptr);
    
 
     void setZegar(const Dane& d);
@@ -30,11 +30,12 @@ public:
     int obliczOkresDyskretny() const;
     int getProbkiOkna() const;
 
+
+
 private:
     int m_interwalMs = 50;
     double m_okresS = 10.0;
     double m_oknoSymulacji = 10.0;
-    QTimer timer;
 };
 
 

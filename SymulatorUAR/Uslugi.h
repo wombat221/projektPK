@@ -4,7 +4,8 @@
 #include "Generator.h"
 #include <memory>
 
-class Uslugi {
+class Uslugi : public QObject {
+    Q_OBJECT
 public:
     struct wynikiSymulacji {
         double zadana;
@@ -16,14 +17,7 @@ public:
         double sterowanie;
     };
 
-private:
-    ProstyUAR m_prostyUAR;
-    std::unique_ptr<Generator> m_generator = std::make_unique<GeneratorProstokatny>();
-    ZegarSymulacji m_zegar;
 
-    void zaktualizujOkresGeneratora();
-
-    int getProbkiOkna() const { return m_zegar.getProbkiOkna(); }
 public:
     Uslugi() = default;
 
@@ -50,4 +44,16 @@ public:
     void resetPamiecCalki_PID() { m_prostyUAR.getRegulator().resetPamiecCalki(); }
     void reset_PID() { m_prostyUAR.getRegulator().reset(); }
     void resetWszystko();
+    void startProgram(){
+
+    }
+
 };
+private:
+ProstyUAR m_prostyUAR;
+std::unique_ptr<Generator> m_generator = std::make_unique<GeneratorProstokatny>();
+ZegarSymulacji m_zegar;
+
+void zaktualizujOkresGeneratora();
+
+int getProbkiOkna() const { return m_zegar.getProbkiOkna(); }
