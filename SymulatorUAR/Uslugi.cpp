@@ -1,5 +1,5 @@
 #include "Uslugi.h"
-#include <exception>
+
 
 void Uslugi::zaktualizujOkresGeneratora() {
     if (m_generator) {

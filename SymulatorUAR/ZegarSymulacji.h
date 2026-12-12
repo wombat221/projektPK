@@ -2,8 +2,7 @@
 #include <qtimer.h>
 
 class ZegarSymulacji : QObject{
-
-
+    Q_OBJECT;
 public:
     struct Limity {
         static constexpr int MIN_INTERWAL_MS = 10;
@@ -37,3 +36,6 @@ private:
     double m_oknoSymulacji = 10.0;
      
 };
+
+
+
