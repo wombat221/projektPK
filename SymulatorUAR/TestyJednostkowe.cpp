@@ -3,65 +3,18 @@
 #include <iomanip>
 #include <cmath>
 
+
 #include "ModelARX.h"
 #include "RegulatorPID.h"
 #include "ProstyUAR.h"
 #include "Generator.h"
+#include "Uslugi.h"
 
-int WszystkieTesty::s_liczbaTestow = 0;
-int WszystkieTesty::s_poprawneTesty = 0;
+size_t Testy::s_poprawneTesty = 0;
 
-void WszystkieTesty::raportBleduSekwencji(const std::vector<double>& spodz, const std::vector<double>& fakt)
-{
-	constexpr size_t PREC = 3;
-	std::cerr << std::fixed << std::setprecision(PREC);
-	std::cerr << "  Spodziewany:\t";
-	for (const auto& el : spodz)
-		std::cerr << el << " ";
-	std::cerr << "\n  Faktyczny:\t";
-	for (const auto& el : fakt)
-		std::cerr << el << " ";
-	std::cerr << "\n\n";
-}
-
-bool WszystkieTesty::porownanieSekwencji(const std::vector<double>& spodz, const std::vector<double>& fakt)
-{
-	constexpr double TOL = 1e-3;
-	bool result = fakt.size() == spodz.size();
-	for (size_t i = 0; result && i < fakt.size(); i++)
-		result = std::fabs(fakt[i] - spodz[i]) < TOL;
-	return result;
-}
-
-void WszystkieTesty::myAssert(const std::vector<double>& spodz, const std::vector<double>& fakt, const std::string& sygnatura)
-{
-	s_liczbaTestow++;
-	if (porownanieSekwencji(spodz, fakt)) {
-		s_poprawneTesty++;
-	}
-	else {
-		std::cerr << "[FAIL] " << sygnatura << "\n";
-		raportBleduSekwencji(spodz, fakt);
-	}
-}
-
-void WszystkieTesty::sprawdz(bool wynik, const std::string& sygnatura, const std::string& opis)
-{
-	s_liczbaTestow++;
-	if (wynik) {
-		s_poprawneTesty++;
-	}
-	else {
-		std::cerr << "[FAIL] " << sygnatura << " | " << opis << "\n";
-	}
-}
-
-
-void WszystkieTesty::test_brakPobudzenia()
-{
-	const std::string sygnatura = "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test zerowego pobudzenia";
-	try
-	{
+Testy::TestyTab Testy::s_TestyTab = {
+	{ "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test zerowego pobudzenia",
+	[]() {
 		ModelARX instancjaTestowa({ -0.4 }, { 0.6 }, 1, 0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -71,23 +24,14 @@ void WszystkieTesty::test_brakPobudzenia()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_skokJednostkowy_1()
-{
-	const std::string sygnatura = "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test skoku jednostkowego nr 1";
-	try
-	{
+	{ "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test skoku jednostkowego nr 1",
+	[]() {
 		ModelARX instancjaTestowa({ -0.4 }, { 0.6 }, 1, 0);
 		constexpr size_t LICZ_ITER = 30;
-		std::vector<double> sygWe(LICZ_ITER+ 1);
+		std::vector<double> sygWe(LICZ_ITER + 1);
 		std::vector<double> spodzSygWy(LICZ_ITER);
 		std::vector<double> faktSygWy(LICZ_ITER);
 
@@ -100,20 +44,11 @@ void WszystkieTesty::test_skokJednostkowy_1()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_skokJednostkowy_2()
-{
-	const std::string sygnatura = "ModelARX (-0.4 | 0.6 | 2 | 0 ) -> test skoku jednostkowego nr 2";
-	try
-	{
+	{ "ModelARX (-0.4 | 0.6 | 2 | 0 ) -> test skoku jednostkowego nr 2",
+	[]() {
 		ModelARX instancjaTestowa({ -0.4 }, { 0.6 }, 2, 0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -127,20 +62,11 @@ void WszystkieTesty::test_skokJednostkowy_2()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_skokJednostkowy_3()
-{
-	const std::string sygnatura = "ModelARX (-0.4, 0.2 | 0.6, 0.3 | 2 | 0 ) -> test skoku jednostkowego nr 3";
-	try
-	{
+	{ "ModelARX (-0.4, 0.2 | 0.6, 0.3 | 2 | 0 ) -> test skoku jednostkowego nr 3",
+	[]() {
 		ModelARX instancjaTestowa({ -0.4, 0.2 }, { 0.6, 0.3 }, 2, 0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -154,22 +80,11 @@ void WszystkieTesty::test_skokJednostkowy_3()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-
-
-void WszystkieTesty::test_P_brakPobudzenia()
-{
-	const std::string sygnatura = "RegP (k = 0.5) -> test zerowego pobudzenia";
-	try
-	{
+	{ "RegP (k = 0.5) -> test zerowego pobudzenia",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -179,20 +94,11 @@ void WszystkieTesty::test_P_brakPobudzenia()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_P_skokJednostkowy()
-{
-	const std::string sygnatura = "RegP (k = 0.5) -> test skoku jednostkowego";
-	try
-	{
+	{ "RegP (k = 0.5) -> test skoku jednostkowego",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -207,20 +113,11 @@ void WszystkieTesty::test_P_skokJednostkowy()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_PI_skokJednostkowy_1()
-{
-	const std::string sygnatura = "RegPI (k = 0.5, TI = 1.0) -> test skoku jednostkowego nr 1";
-	try
-	{
+	{ "RegPI (k = 0.5, TI = 1.0) -> test skoku jednostkowego nr 1",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5, 1.0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -236,20 +133,11 @@ void WszystkieTesty::test_PI_skokJednostkowy_1()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_PI_skokJednostkowy_2()
-{
-	const std::string sygnatura = "RegPI (k = 0.5, TI = 10.0) -> test skoku jednostkowego nr 2";
-	try
-	{
+	{ "RegPI (k = 0.5, TI = 10.0) -> test skoku jednostkowego nr 2",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5, 10.0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -264,20 +152,11 @@ void WszystkieTesty::test_PI_skokJednostkowy_2()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_PID_skokJednostkowy()
-{
-	const std::string sygnatura = "RegPID (k = 0.5, TI = 10.0, TD = 0.2) -> test skoku jednostkowego";
-	try
-	{
+	{ "RegPID (k = 0.5, TI = 10.0, TD = 0.2) -> test skoku jednostkowego",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5, 10.0, 0.2);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -286,26 +165,17 @@ void WszystkieTesty::test_PID_skokJednostkowy()
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			sygWe[i] = !!i;
-		spodzSygWy = { 0, 0.8, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.1,
-					   2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4 };
+		spodzSygWy = { 0, 0.8, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9,
+					   2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4 };
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_PI_skokJednostkowy_3()
-{
-	const std::string sygnatura = "RegPI (k = 0.5, TI = 10.0 -> 5.0 -> 10.0) -> test skoku jednostkowego nr 3";
-	try
-	{
+	{ "RegPI (k = 0.5, TI = 10.0 -> 5.0 -> 10.0) -> test skoku jednostkowego nr 3",
+	[]() {
 		RegulatorPID instancjaTestowa(0.5, 10.0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER);
@@ -319,33 +189,34 @@ void WszystkieTesty::test_PI_skokJednostkowy_3()
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
 		{
-			if (i == LICZ_ITER * 1 / 5)
-				instancjaTestowa.setTypCalkowania(RegulatorPID::TypCalkowania::PodSuma);
-			if (i == LICZ_ITER * 2 / 5)
-				instancjaTestowa.setstalaCalkiTi(5.0);
-			if (i == LICZ_ITER * 3 / 5)
-				instancjaTestowa.setTypCalkowania(RegulatorPID::TypCalkowania::PrzedSuma);
-			if (i == LICZ_ITER * 4 / 5)
-				instancjaTestowa.setstalaCalkiTi(10.0);
+			if (i == LICZ_ITER * 1 / 5) {
+				auto d = instancjaTestowa.getDane();
+				d.typCalkowania = RegulatorPID::TypCalkowania::PodSuma;
+				instancjaTestowa.setRegulator(d);
+			}
+			if (i == LICZ_ITER * 2 / 5) {
+				auto d = instancjaTestowa.getDane();
+				d.stalaCalkTi = 5.0;
+				instancjaTestowa.setRegulator(d);
+			}
+			if (i == LICZ_ITER * 3 / 5) {
+				auto d = instancjaTestowa.getDane();
+				d.typCalkowania = RegulatorPID::TypCalkowania::PrzedSuma;
+				instancjaTestowa.setRegulator(d);
+			}
+			if (i == LICZ_ITER * 4 / 5) {
+				auto d = instancjaTestowa.getDane();
+				d.stalaCalkTi = 10.0;
+				instancjaTestowa.setRegulator(d);
+			}
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 		}
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-
-
-void WszystkieTesty::test_UAR_1_brakPobudzenia()
-{
-	const std::string sygnatura = "UAR_1 -> test zerowego pobudzenia";
-	try
-	{
+	{ "UAR_1 -> test zerowego pobudzenia",
+	[]() {
 		RegulatorPID testPID(0.5, 5.0, 0.2);
 		ModelARX testARX({ -0.4 }, { 0.6 });
 		ProstyUAR instancjaTestowa(testARX, testPID);
@@ -357,20 +228,11 @@ void WszystkieTesty::test_UAR_1_brakPobudzenia()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_UAR_1_skokJednostkowyPID()
-{
-	const std::string sygnatura = "UAR_1 PID -> test skoku jednostkowego";
-	try
-	{
+	{ "UAR_1 PID -> test skoku jednostkowego",
+	[]() {
 		RegulatorPID testPID(0.5, 5.0, 0.2);
 		ModelARX testARX({ -0.4 }, { 0.6 });
 		ProstyUAR instancjaTestowa(testARX, testPID);
@@ -389,20 +251,11 @@ void WszystkieTesty::test_UAR_1_skokJednostkowyPID()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_UAR_2_skokJednostkowyPID()
-{
-	const std::string sygnatura = "UAR_2 PID (k = 2) -> test skoku jednostkowego";
-	try
-	{
+	{ "UAR_2 PID (k = 2) -> test skoku jednostkowego",
+	[]() {
 		RegulatorPID testPID(0.5, 5.0, 0.2);
 		ModelARX testARX({ -0.4 }, { 0.6 }, 2);
 		ProstyUAR instancjaTestowa(testARX, testPID);
@@ -421,24 +274,11 @@ void WszystkieTesty::test_UAR_2_skokJednostkowyPID()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (std::exception& e) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> " << e.what() << "\n";
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_UAR_3_skokJednostkowyPID()
-{
-	const std::string sygnatura = "UAR_3 PID (kP=1.0,Ti=2.0) -> test skoku jednostkowego";
-	try
-	{
+	{ "UAR_3 PID (kP=1.0,Ti=2.0) -> test skoku jednostkowego",
+	[]() {
 		RegulatorPID testPID(1.0, 2.0, 0.2);
 		ModelARX testARX({ -0.4 }, { 0.6 }, 1);
 		ProstyUAR instancjaTestowa(testARX, testPID);
@@ -457,147 +297,102 @@ void WszystkieTesty::test_UAR_3_skokJednostkowyPID()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = instancjaTestowa.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-
-
-
-
-void WszystkieTesty::test_Generator_1_GeneratorProstokatny()
-{
-	const std::string sygnatura = "Test Generatora Prostokatny";
-	try
-	{
-		GeneratorProstokatny instancjaTestowa;
-		instancjaTestowa.setProbki(4);
+	{ "Test Generatora Prostokatny",
+	[]() {
+		GeneratorProstokatny instancjaTestowa(
+			Generator::Dane{ 1.0, 4, 0.0, 0.5, Generator::Typ::prostokat }
+		);
 		size_t LICZ_ITER = 30;
-		std::vector<double> sygWe(LICZ_ITER);
 		std::vector<double> spodzSygWy(LICZ_ITER);
 		std::vector<double> faktSygWy(LICZ_ITER);
 
-		for (size_t i = 0; i < LICZ_ITER; i++)
-			sygWe[i] = !!i;
 		spodzSygWy = { 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0,
 					   0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0,
 					   1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0 };
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
-			faktSygWy[i] = instancjaTestowa.generujSygnal();
+			faktSygWy[i] = instancjaTestowa.symuluj();
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-
-
-void WszystkieTesty::test_Generator_2_GeneratorSinusoidalny()
-{
-	const std::string sygnatura = "Test Generatora Sinusoidalny";
-	try
-	{
-		GeneratorSinusoidalny instancjaTestowa;
-		instancjaTestowa.setProbki(4);
+	{ "Test Generatora Sinusoidalny",
+	[]() {
+		GeneratorSinusoidalny instancjaTestowa(
+			Generator::Dane{ 1.0, 4, 0.0 }
+		);
 		size_t LICZ_ITER = 30;
-		std::vector<double> sygWe(LICZ_ITER);
 		std::vector<double> spodzSygWy(LICZ_ITER);
 		std::vector<double> faktSygWy(LICZ_ITER);
 
-		for (size_t i = 0; i < LICZ_ITER; i++)
-			sygWe[i] = !!i;
 		spodzSygWy = { 0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0,
 					   0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0,
-					   0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0 }; 
+					   0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0 };
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
-			faktSygWy[i] = instancjaTestowa.generujSygnal();
+			faktSygWy[i] = instancjaTestowa.symuluj();
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_UAR_3_PrzelaczenietypuGeneratora()
-{
-	const std::string sygnatura = "ProstyUAR -> przelaczenie generatora w 15 kroku ";
-	try
-	{
-		ProstyUAR instancjaTestowa;
-		instancjaTestowa.UstawGenerator(std::make_unique<GeneratorProstokatny>(1.0, 4, 0.0, 0.5));
+	{ "ProstyUAR -> przelaczenie generatora w 15 kroku ",
+	[]() {
+		Uslugi instancjaTestowa;
+		instancjaTestowa.setGenerator(
+			Generator::Dane{ 1.0, 4, 0.0, 0.5, Generator::Typ::prostokat }
+		);
 
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> spodzSygWy = { 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0,
-										   0.0, 0.0, 1.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0,
-										   0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0 };
+										   0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, -1.0, 0.0,
+										   1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 1.0, 0.0 };
 		std::vector<double> faktSygWy(LICZ_ITER);
 
 		for (size_t i = 0; i < LICZ_ITER; i++)
 		{
 			if (i == 15) {
-				instancjaTestowa.UstawGenerator(std::make_unique<GeneratorSinusoidalny>(1.0, 4, 0.0));
+				instancjaTestowa.setGenerator(
+					Generator::Dane{ 1.0, 4, 0.0, 0.0, Generator::Typ::sinus }
+				);
 			}
-			faktSygWy[i] = instancjaTestowa.getGenerator().generujSygnal();
+			faktSygWy[i] = instancjaTestowa.symulujKrok().zadana;
 		}
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED! (niespodziewany wyjatek)\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_generator_4_Reset()
-{
-	const std::string sygnatura = "GeneratorSinusoidalny -> reset licznika kroku w polowie okresu";
-	try
-	{
-		GeneratorSinusoidalny gen(1.0, 4, 0.0);
-		gen.generujSygnal(); 
-		gen.generujSygnal(); 
+	{ "GeneratorSinusoidalny -> reset licznika kroku w polowie okresu",
+	[]() {
+		GeneratorSinusoidalny gen(
+			Generator::Dane{ 1.0, 4, 0.0, 0.0, Generator::Typ::sinus }
+		);
+		gen.symuluj();
+		gen.symuluj();
 
-		gen.reset(); 
+		gen.reset();
 
 		std::vector<double> spodz = { 0.0, 1.0, 0.0, -1.0 };
 		std::vector<double> fakt(spodz.size());
 
 		for (size_t i = 0; i < fakt.size(); i++)
-			fakt[i] = gen.generujSygnal();
+			fakt[i] = gen.symuluj();
 
-		myAssert(spodz, fakt, sygnatura);
-	}
-	catch (...)
-	{
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
+		myAssert(spodz, fakt);
+	}},
 
-void WszystkieTesty::test_ARX_5_nasycenieU()
-{
-	const std::string sygnatura = "ModelARX -> test nasycenia sygnalu wejsciowego U"; 
-	try {
-		ModelARX test({ -0.4 }, { 0.6 }, 1, 0.0); 
-		test.setOgraniczeniaU(-5.0, 5.0);
-		test.setCzyOgraniczenieU(true);
-		
-		constexpr size_t LICZ_ITER = 5; 
+	{ "ModelARX -> test nasycenia sygnalu wejsciowego U",
+	[]() {
+		ModelARX test({ -0.4 }, { 0.6 }, 1, 0.0);
+		auto dane = test.getDane();
+		dane.uMin = -5.0;
+		dane.uMax = 5.0;
+		dane.czyOgraniczenieU = true;
+		test.setModel(dane);
+
+		constexpr size_t LICZ_ITER = 5;
 		std::vector<double> sygWe = { 0.0, 10.0, 10.0, 10.0, 10.0 };
 
 		std::vector<double> spodzSygWy = { 0.0, 0.0, 3.0, 4.2, 4.68 };
@@ -606,119 +401,14 @@ void WszystkieTesty::test_ARX_5_nasycenieU()
 		for (size_t i = 0; i < LICZ_ITER; i++)
 			faktSygWy[i] = test.symuluj(sygWe[i]);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
+		myAssert(spodzSygWy, faktSygWy);
+	}},
 
-void WszystkieTesty::test_ARX_6_resetBuforow()
-{
-	const std::string sygnatura = "ModelARX -> test resetowania buforow";
-	try {
+	{ "ModelARX -> test resetowania buforow",
+	[]() {
 		ModelARX test({ -0.4 }, { 0.6 }, 1, 0.0);
 		test.symuluj(0.0);
 		test.symuluj(1.0);
-		test.symuluj(1.0);
-		test.symuluj(1.0);
-
-		test.reset();
-
-		std::vector<double> spodzSygWy = {0.0, 0.0};
-		std::vector<double> faktSygWy(2);
-
-		faktSygWy[0] = test.symuluj(0.0);
-		faktSygWy[1] = test.symuluj(0.0);
-
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
-
-void WszystkieTesty::test_PID_7_resetPamieciCalki()
-{
-	const std::string sygnatura = "RegulatorPID -> test resetu pamieci calki";
-	try {
-		RegulatorPID test(1.0, 2.0, 0.0);
-
-		std::vector<double> faktSygWy(6);
-		faktSygWy[0] = test.symuluj(0.0);
-		faktSygWy[1] = test.symuluj(1.0); 
-		faktSygWy[2] = test.symuluj(1.0); 
-		faktSygWy[3] = test.symuluj(1.0);
-
-		test.resetPamiecCalki();
-
-		faktSygWy[4] = test.symuluj(1.0);
-		faktSygWy[5] = test.symuluj(1.0);
-
-		std::vector<double> spodzSygWy = { 0.0, 1.5, 2.0, 2.5, 1.5, 2.0 };
-
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
-
-void WszystkieTesty::test_PID_8_wylaczenieCalki()
-{
-	const std::string sygnatura = "RegulatorPID -> wylaczenie calki";
-	try {
-		RegulatorPID test(1.0, 0.0, 0.0);
-		std::vector<double> sygWe = { 0.0, 1.0, 1.0, 1.0 };
-		std::vector<double> spodzSygWy = { 0.0, 1.0, 1.0, 1.0 };
-		std::vector<double> faktSygWy(4);
-
-		for (size_t i = 0; i < 4; i++)
-			faktSygWy[i] = test.symuluj(sygWe[i]);
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
-
-void WszystkieTesty::test_UAR_9_SkokIPowrot()
-{
-	const std::string sygnatura = "ProstyUAR -> skok i powrot wartosci zadanej";
-	try {
-		RegulatorPID testPID(0.5, 0.0, 0.0);
-		ModelARX testARX({ -0.4 }, { 0.6 }, 1, 0.0);
-		ProstyUAR test(testARX, testPID);
-
-		std::vector<double> sygWe = { 0.0, 1.0, 1.0, 0.0, 0.0 };
-		std::vector<double> spodzSygWy = { 0.0, 0.0, 0.3, 0.42, 0.078 };
-		std::vector<double> faktSygWy(5);
-
-		for (size_t i = 0; i < 5; i++)
-			faktSygWy[i] = test.symuluj(sygWe[i]);
-
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
-	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
-	}
-}
-
-void WszystkieTesty::test_UAR_10_reset()
-{
-	const std::string sygnatura = "ProstyUAR -> test resetu symulacji";
-	try {
-		RegulatorPID testPID(0.5, 0.0, 0.0);
-		ModelARX testARX({ -0.4 }, { 0.6 }, 1, 0.0);
-		auto testGenerator = std::make_unique<GeneratorProstokatny>();
-		ProstyUAR test(testARX, testPID, std::move(testGenerator));
-
-		test.symuluj(0.0);
 		test.symuluj(1.0);
 		test.symuluj(1.0);
 
@@ -730,69 +420,141 @@ void WszystkieTesty::test_UAR_10_reset()
 		faktSygWy[0] = test.symuluj(0.0);
 		faktSygWy[1] = test.symuluj(0.0);
 
-		myAssert(spodzSygWy, faktSygWy, sygnatura);
+		myAssert(spodzSygWy, faktSygWy);
+	}},
+
+	{ "RegulatorPID -> test resetu pamieci calki",
+	[]() {
+		RegulatorPID test(1.0, 2.0, 0.0);
+
+		std::vector<double> faktSygWy(6);
+		faktSygWy[0] = test.symuluj(0.0);
+		faktSygWy[1] = test.symuluj(1.0);
+		faktSygWy[2] = test.symuluj(1.0);
+		faktSygWy[3] = test.symuluj(1.0);
+
+		test.resetPamiecCalki();
+
+		faktSygWy[4] = test.symuluj(1.0);
+		faktSygWy[5] = test.symuluj(1.0);
+
+		std::vector<double> spodzSygWy = { 0.0, 1.5, 2.0, 2.5, 1.5, 2.0 };
+
+		myAssert(spodzSygWy, faktSygWy);
+	}},
+
+	{ "RegulatorPID -> wylaczenie calki",
+	[]() {
+		RegulatorPID test(1.0, 0.0, 0.0);
+		std::vector<double> sygWe = { 0.0, 1.0, 1.0, 1.0 };
+		std::vector<double> spodzSygWy = { 0.0, 1.0, 1.0, 1.0 };
+		std::vector<double> faktSygWy(4);
+
+		for (size_t i = 0; i < 4; i++)
+			faktSygWy[i] = test.symuluj(sygWe[i]);
+
+		myAssert(spodzSygWy, faktSygWy);
+	}},
+
+	{ "ProstyUAR -> skok i powrot wartosci zadanej",
+	[]() {
+		RegulatorPID testPID(0.5, 0.0, 0.0);
+		ModelARX testARX({ -0.4 }, { 0.6 }, 1, 0.0);
+		ProstyUAR test(testARX, testPID);
+
+		std::vector<double> sygWe = { 0.0, 1.0, 1.0, 0.0, 0.0 };
+		std::vector<double> spodzSygWy = { 0.0, 0.0, 0.3, 0.42, 0.078 };
+		std::vector<double> faktSygWy(5);
+
+		for (size_t i = 0; i < 5; i++)
+			faktSygWy[i] = test.symuluj(sygWe[i]);
+
+		myAssert(spodzSygWy, faktSygWy);
+	}},
+
+	{ "ProstyUAR -> test resetu symulacji",
+	[]() {
+		Uslugi test;
+
+		auto zegar = test.getZegarDane();
+		zegar.okresS = 0.2;
+		test.setZegar(zegar);
+
+		for (int i = 0; i < 3; i++) {
+			test.symulujKrok();
+		}
+
+		test.resetWszystko();
+
+		constexpr size_t LICZ_KROKOW = 5;
+		std::vector<double> spodz = {
+			1.0, 0.0,
+			1.0, 0.420,
+			0.0, 0.708,
+			0.0, 0.3468,
+			1.0, 0.03096
+		};
+		std::vector<double> fakt;
+		fakt.reserve(LICZ_KROKOW * 2);
+
+		for (size_t i = 0; i < LICZ_KROKOW; i++) {
+			auto wynik = test.symulujKrok();
+			fakt.push_back(wynik.zadana);
+			fakt.push_back(wynik.wyjscie);
+		}
+
+		myAssert(spodz, fakt);
+	}}
+};
+
+void Testy::raportBleduSekwencji(const std::vector<double>& spodz, const std::vector<double>& fakt)
+{
+	constexpr size_t PREC = 3;
+	std::cerr << std::fixed << std::setprecision(PREC);
+	std::cerr << "  Spodziewany:\t";
+	for (const auto& el : spodz)
+		std::cerr << el << " ";
+	std::cerr << "\n  Faktyczny:\t";
+	for (const auto& el : fakt)
+		std::cerr << el << " ";
+	std::cerr << "\n";
+}
+
+bool Testy::porownanieSekwencji(const std::vector<double>& spodz, const std::vector<double>& fakt)
+{
+	constexpr double TOL = 1e-3;
+	bool result = fakt.size() == spodz.size();
+	for (size_t i = 0; result && i < fakt.size(); i++)
+		result = std::fabs(fakt[i] - spodz[i]) < TOL;
+	return result;
+}
+
+void Testy::myAssert(const std::vector<double>& spodz, const std::vector<double>& fakt)
+{
+	if (porownanieSekwencji(spodz, fakt)) {
+		s_poprawneTesty++;
 	}
-	catch (...) {
-		s_liczbaTestow++;
-		std::cerr << "[FAIL] " << sygnatura << " -> INTERUPTED!\n";
+	else {
+		raportBleduSekwencji(spodz, fakt);
+		throw std::logic_error("Blad wynikow");
 	}
 }
 
+void Testy::WykonajTest(const test_sygnatura& testSygnatura) {
+	try {
+		testSygnatura.test();
+	}
+	catch (std::exception& e) {
+		std::cerr << "[FAIL] " << testSygnatura.sygnatura << " -> " << e.what() << "\n\n";
+	}
+	catch (...) {
+		std::cerr << "[FAIL] " << testSygnatura.sygnatura << " -> INTERUPTED!\n\n";
+	}
+}
 
-void WszystkieTesty::uruchomWszystkieNasze() {
-	test_Generator_1_GeneratorProstokatny();
-	test_Generator_2_GeneratorSinusoidalny();
-	test_UAR_3_PrzelaczenietypuGeneratora();
-	test_generator_4_Reset();
-	test_ARX_5_nasycenieU();
-	test_ARX_6_resetBuforow();
-	test_PID_7_resetPamieciCalki();
-	test_PID_8_wylaczenieCalki();
-	test_UAR_9_SkokIPowrot();
-	test_UAR_10_reset();
-
-
-	std::cout << "Testy zakonczone powodzeniem: "
-		<< s_poprawneTesty << "/" << s_liczbaTestow << "\n";
-};
-
-
-void WszystkieTesty::uruchomWszystkie()
-{
-	s_liczbaTestow = 0;
-	s_poprawneTesty = 0;
-
-	
-	test_brakPobudzenia();
-	test_skokJednostkowy_1();
-	test_skokJednostkowy_2();
-	test_skokJednostkowy_3();
-
-	
-	test_P_brakPobudzenia();
-	test_P_skokJednostkowy();
-	test_PI_skokJednostkowy_1();
-	test_PI_skokJednostkowy_2();
-	test_PID_skokJednostkowy();
-	test_PI_skokJednostkowy_3();
-
-	
-	test_UAR_1_brakPobudzenia();
-	test_UAR_1_skokJednostkowyPID();
-	test_UAR_2_skokJednostkowyPID();
-	test_UAR_3_skokJednostkowyPID();
-
-	test_Generator_1_GeneratorProstokatny();
-	test_Generator_2_GeneratorSinusoidalny();
-	test_UAR_3_PrzelaczenietypuGeneratora();
-	test_generator_4_Reset();
-	test_ARX_5_nasycenieU();
-	test_ARX_6_resetBuforow();
-	test_PID_7_resetPamieciCalki();
-	test_PID_8_wylaczenieCalki();
-	test_UAR_9_SkokIPowrot();
-	test_UAR_10_reset();
-
-	std::cout << "Testy zakonczone powodzeniem: "
-		<< s_poprawneTesty << "/" << s_liczbaTestow << "\n";
+void Testy::uruchomWszystkie() {
+	for (auto& test : s_TestyTab) {
+		WykonajTest(test);
+	}
+	std::cout << "[" << s_poprawneTesty << "/" << s_TestyTab.size() << "]";
 }

@@ -1,5 +1,4 @@
 #include "ProstyUAR.h"
-#include <stdexcept>
 
 double ProstyUAR::symuluj(double SygWe) {
 	double uchyb = SygWe - m_modelARX.getOstatnieWyjscie();
@@ -7,3 +6,7 @@ double ProstyUAR::symuluj(double SygWe) {
 	return m_modelARX.symuluj(wyjscieRegulatora);
 }
 
+void ProstyUAR::reset() {
+	m_modelARX.reset();
+	m_regulatorPID.reset();
+}

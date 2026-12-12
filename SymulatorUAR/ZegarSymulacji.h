@@ -1,23 +1,39 @@
 #pragma once
+#include <qtimer.h>
+
+class ZegarSymulacji : QObject{
 
 
-class ZegarSymulacji{
+public:
+    struct Limity {
+        static constexpr int MIN_INTERWAL_MS = 10;
+        static constexpr int MAX_INTERWAL_MS = 200;
+
+        static constexpr double MIN_OKRES_S = 0.0;
+        static constexpr double MAX_OKRES_S = 100.0;
+
+        static constexpr double MIN_OKNO_SYMULACJI = 1.0;
+        static constexpr double MAX_OKNO_SYMULACJI = 30.0;
+    };
+    struct Dane {
+        int interwalMs;
+        double okresS;
+        double oknoSymulacji;
+    };
+
+    ZegarSymulacji() = default;
+    explicit ZegarSymulacji(const Dane& d);
+   
+
+    void setZegar(const Dane& d);
+    Dane getDane() const;
+
+    int obliczOkresDyskretny() const;
+    int getProbkiOkna() const;
+
 private:
     int m_interwalMs = 50;
     double m_okresS = 10.0;
     double m_oknoSymulacji = 10.0;
-public:
-    ZegarSymulacji() = default;
-    ZegarSymulacji(int interwalMs, double okresS, double oknoSymulacji);
-    
-    void setInterwal(int interwalMs);
-    void setOkres(double okresS);
-    void setOknoSymulacji(double oknoSymulacji);
-    
-    int getInterwal() const { return m_interwalMs; }
-    double getOkres() const { return m_okresS; }
-
-
-    int obliczOkresDyskretny() const;
-    int getProbkiOkna() const;
+     
 };

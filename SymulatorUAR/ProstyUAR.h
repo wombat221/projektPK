@@ -1,20 +1,18 @@
 #pragma once
 #include "ModelARX.h"
 #include "RegulatorPID.h"
-#include "Generator.h"
 
 
 
 class ProstyUAR {
-public: 
-
 private:	
 	ModelARX m_modelARX;
 	RegulatorPID m_regulatorPID;
 public:
-	ProstyUAR(ModelARX modelARX, RegulatorPID regulatorPID) :
-		m_modelARX(std::move(modelARX)),
-		m_regulatorPID(std::move(regulatorPID)) {};
+	ProstyUAR() = default;
+	ProstyUAR(const ModelARX& modelARX,const RegulatorPID& regulatorPID) :
+		m_modelARX(modelARX),
+		m_regulatorPID(regulatorPID) {};
 	
 
 	ModelARX& getModelARX() { return m_modelARX; };

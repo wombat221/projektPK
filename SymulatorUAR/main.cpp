@@ -21,7 +21,7 @@
 int main()
 {
 	//WszystkieTesty::uruchomWszystkieNasze();
-	WszystkieTesty::uruchomWszystkie();
+	Testy::uruchomWszystkie();
 }
 #endif
 
