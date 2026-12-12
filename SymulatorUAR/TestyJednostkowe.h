@@ -6,11 +6,10 @@
 
 class Testy{
 private:
-	using Test = std::function<void()>;
 
 	struct test_sygnatura {
 		std::string sygnatura;
-		Test test;
+		void (*test)();
 	};
 
 
@@ -28,6 +27,7 @@ private:
 	static void WykonajTest(const test_sygnatura &testSygnatura);
 public:
 	Testy() = delete;
+
 	static void uruchomWszystkie();
 };
 

@@ -1,16 +1,18 @@
 #include "TestyJednostkowe.h"
-#include <iostream>
+#include <chrono>
+#include <cstddef>
 #include <iomanip>
+#include <iostream>
+#include <numeric>
 #include <cmath>
 
 
-#include "ModelARX.h"
-#include "RegulatorPID.h"
-#include "ProstyUAR.h"
-#include "Generator.h"
 #include "Uslugi.h"
 
 size_t Testy::s_poprawneTesty = 0;
+
+
+
 
 Testy::TestyTab Testy::s_TestyTab = {
 	{ "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test zerowego pobudzenia",
@@ -507,6 +509,9 @@ Testy::TestyTab Testy::s_TestyTab = {
 	}}
 };
 
+
+
+
 void Testy::raportBleduSekwencji(const std::vector<double>& spodz, const std::vector<double>& fakt)
 {
 	constexpr size_t PREC = 3;
@@ -553,8 +558,18 @@ void Testy::WykonajTest(const test_sygnatura& testSygnatura) {
 }
 
 void Testy::uruchomWszystkie() {
+	using clk = std::chrono::steady_clock;
+	const auto start = clk::now();
 	for (auto& test : s_TestyTab) {
 		WykonajTest(test);
 	}
-	std::cout << "[" << s_poprawneTesty << "/" << s_TestyTab.size() << "]";
+	const auto end = clk::now();
+	std::cout << "[" << s_poprawneTesty << "/" << s_TestyTab.size() << "]\n";
+
+	using chronoDuration = std::chrono::duration<double, std::milli>;
+
+	chronoDuration diff = std::chrono::duration_cast<chronoDuration>(end - start);
+	if (s_poprawneTesty == s_TestyTab.size()) {
+		std::cout << "Czas wykonania testow: " << diff.count() << " ms\n";
+	}
 }
