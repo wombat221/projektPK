@@ -1,6 +1,6 @@
 #pragma once
 #include "ProstyUAR.h"
-#include "ZegarSymulacji.h"
+#include "ParametrySymulacji.h"
 #include "Generator.h"
 #include <memory>
 
@@ -47,13 +47,13 @@ public:
     void startProgram(){
 
     }
+private:
+    ProstyUAR m_prostyUAR;
+    std::unique_ptr<Generator> m_generator = std::make_unique<GeneratorProstokatny>();
+    ZegarSymulacji m_zegar;
+
+    void zaktualizujOkresGeneratora();
+
+    int getProbkiOkna() const { return m_zegar.getProbkiOkna(); }
 
 };
-private:
-ProstyUAR m_prostyUAR;
-std::unique_ptr<Generator> m_generator = std::make_unique<GeneratorProstokatny>();
-ZegarSymulacji m_zegar;
-
-void zaktualizujOkresGeneratora();
-
-int getProbkiOkna() const { return m_zegar.getProbkiOkna(); }

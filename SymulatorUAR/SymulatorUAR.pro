@@ -10,11 +10,11 @@ SOURCES += \
     Generator.cpp \
     KonfiguracjaJSON.cpp \
     ModelARX.cpp \
+    ParametrySymulacji.cpp \
     ProstyUAR.cpp \
     RegulatorPID.cpp \
     TestyJednostkowe.cpp \
     Uslugi.cpp \
-    ZegarSymulacji.cpp \
     main.cpp \
     mainwindow.cpp
 
@@ -22,11 +22,11 @@ HEADERS += \
     Generator.h \
     KonfiguracjaJSON.h \
     ModelARX.h \
+    ParametrySymulacji.h \
     ProstyUAR.h \
     RegulatorPID.h \
     TestyJednostkowe.h \
     Uslugi.h \
-    ZegarSymulacji.h \
     json.hpp \
     mainwindow.h
 

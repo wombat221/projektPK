@@ -1,4 +1,4 @@
-#include "ZegarSymulacji.h"
+#include "ParametrySymulacji.h"
 #include <algorithm>
 #include <cmath>
 
