@@ -1,8 +1,7 @@
-#include "Uslugi.h"
 
 
 #define MAIN
-#define DEBUG
+
 
 #ifdef DEBUG
 #include "TestyJednostkowe.h"

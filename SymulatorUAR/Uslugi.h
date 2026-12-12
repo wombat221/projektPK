@@ -1,6 +1,6 @@
 #pragma once
 #include "ProstyUAR.h"
-#include "ParametrySymulacji.h"
+#include "ZegarSymulacji.h"
 #include "Generator.h"
 #include <memory>
 
@@ -18,8 +18,10 @@ public:
     };
 
 
+
 public:
-    Uslugi() = default;
+    Uslugi(QObject* parent = nullptr);
+
 
     wynikiSymulacji symulujKrok();
 
@@ -30,7 +32,6 @@ public:
 
   
 
- 
     void setGenerator(const Generator::Dane& d);
     Generator::Dane getGeneratorDane() const;
 
@@ -44,9 +45,20 @@ public:
     void resetPamiecCalki_PID() { m_prostyUAR.getRegulator().resetPamiecCalki(); }
     void reset_PID() { m_prostyUAR.getRegulator().reset(); }
     void resetWszystko();
-    void startProgram(){
 
-    }
+
+
+public:
+
+    void startSymulacji() { m_zegar.start(); }
+    void stopSymulacji()  { m_zegar.stop(); }
+
+signals:
+    void krokWykonany(const Uslugi::wynikiSymulacji& wyniki);
+
+public slots:
+    void wykonajKrok();
+
 private:
     ProstyUAR m_prostyUAR;
     std::unique_ptr<Generator> m_generator = std::make_unique<GeneratorProstokatny>();

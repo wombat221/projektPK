@@ -1,6 +1,13 @@
 #include "Uslugi.h"
 
 
+Uslugi::Uslugi(QObject* parent):
+    QObject(parent),
+{
+    connect(&m_zegar,&ZegarSymulacji::timeout,this, &Uslugi::wykonajKrok);
+}
+
+
 void Uslugi::zaktualizujOkresGeneratora() {
     if (m_generator) {
         Generator::Dane d = m_generator->getDane();
@@ -83,4 +90,10 @@ void Uslugi::resetWszystko() {
         m_generator->reset();
     }
     m_prostyUAR.reset();
+}
+
+
+void Uslugi::wykonajKrok() {
+    wynikiSymulacji wyniki = symulujKrok();
+    emit krokWykonany(wyniki);
 }

@@ -1,8 +1,16 @@
-#include "ParametrySymulacji.h"
+#include "ZegarSymulacji.h"
 #include <algorithm>
 #include <cmath>
 
-ZegarSymulacji::ZegarSymulacji(const Dane& d) {
+
+ZegarSymulacji::ZegarSymulacji(QObject* parent)
+{
+     connect(&timer,&QTimer::timeout,this,&ZegarSymulacji::timeout);
+}
+
+ZegarSymulacji::ZegarSymulacji(const Dane& d,QObject* parent)
+    : QObject(parent)
+{
     setZegar(d);
 }
 
