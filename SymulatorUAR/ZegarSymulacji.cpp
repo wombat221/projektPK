@@ -1,32 +1,33 @@
 #include "ZegarSymulacji.h"
 #include <algorithm>
+#include <cmath>
 
-
-ZegarSymulacji::ZegarSymulacji(int interwalMs, double okresS, double oknoSymulacji) {
-    setInterwal(interwalMs);
-    setOkres(okresS);
-    setOknoSymulacji(oknoSymulacji);
+ZegarSymulacji::ZegarSymulacji(const Dane& d) {
+    setZegar(d);
 }
 
 
-void ZegarSymulacji::setInterwal(int interwalMs) {
-    m_interwalMs = std::clamp(interwalMs, 10, 200);
+
+void ZegarSymulacji::setZegar(const Dane& d) {
+    m_interwalMs = std::clamp(d.interwalMs, Limity::MIN_INTERWAL_MS, Limity::MAX_INTERWAL_MS);;
+    m_okresS = std::clamp(d.okresS, Limity::MIN_OKRES_S, Limity::MAX_OKRES_S);
+    m_oknoSymulacji = std::clamp(d.oknoSymulacji, Limity::MIN_OKNO_SYMULACJI, Limity::MAX_OKNO_SYMULACJI);
 }
 
-void ZegarSymulacji::setOkres(double okresS) {
-    m_okresS = std::clamp(okresS, 0.0, 10.0);
-}
-
-void ZegarSymulacji::setOknoSymulacji(double oknoSymulacji) {
-    m_oknoSymulacji = std::clamp(oknoSymulacji, 1.0, 30.0);
+ZegarSymulacji::Dane ZegarSymulacji::getDane() const {
+    return Dane{
+        m_interwalMs,
+        m_okresS,
+        m_oknoSymulacji
+    };
 }
 
 int ZegarSymulacji::obliczOkresDyskretny() const {
-    int probki = m_okresS * 1000 / m_interwalMs;
-    return (probki < 1) ? 1 : probki;
+    int probki = static_cast<int>(std::round(m_okresS * 1000.0 / m_interwalMs));
+    return std::max(1, probki);
 }
 
 int ZegarSymulacji::getProbkiOkna() const {
-    int probki = m_oknoSymulacji * 1000 / m_interwalMs;
-    return (probki < 1) ? 1 : probki;
+    int probki = static_cast<int>(std::round(m_oknoSymulacji * 1000.0 / m_interwalMs));
+    return std::max(1, probki);
 }
