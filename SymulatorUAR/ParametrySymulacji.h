@@ -1,8 +1,7 @@
 #pragma once
 #include <qtimer.h>
 
-class ZegarSymulacji : QObject{
-    Q_OBJECT;
+class ZegarSymulacji{
 public:
     struct Limity {
         static constexpr int MIN_INTERWAL_MS = 10;
@@ -30,11 +29,12 @@ public:
     int obliczOkresDyskretny() const;
     int getProbkiOkna() const;
 
+
+
 private:
     int m_interwalMs = 50;
     double m_okresS = 10.0;
     double m_oknoSymulacji = 10.0;
-     
 };
 
 

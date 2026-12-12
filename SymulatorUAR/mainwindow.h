@@ -34,5 +34,6 @@ private:
     Uslugi m_uslugi;
     Ui::MainWindow *ui;
     UstawieniaARX* m_ARX = nullptr;
+
 };
 #endif // MAINWINDOW_H
