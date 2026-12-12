@@ -13,7 +13,7 @@
 #include "Uslugi.h"
 
 
-#define DEBUG 
+#define MAIN
 
 #ifdef DEBUG
 #include "TestyJednostkowe.h"
