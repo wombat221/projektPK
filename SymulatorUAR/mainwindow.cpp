@@ -23,7 +23,7 @@ MainWindow::MainWindow(QWidget* parent)
         connect(s, &QDoubleSpinBox::valueChanged, this, &MainWindow::zmianaGenerator);
     }
 
-    connect(ui->ustawieniaARX, &QPushButton::clicked, this, &MainWindow::UstawieniaARX);
+    connect(ui->ustawieniaARX, &QPushButton::clicked, this, &MainWindow::onUstawieniaARX);
 }
 
 MainWindow::~MainWindow()
@@ -85,7 +85,11 @@ void MainWindow::pokazGenerator()
 };
 
 
-void MainWindow::UstawieniaARX()
+void MainWindow::onUstawieniaARX()
 {
-    
+    if (!m_ARX) {
+        m_ARX = new UstawieniaARX(this);
+    }
+
+    m_ARX->exec();
 }

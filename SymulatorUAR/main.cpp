@@ -2,7 +2,7 @@
 
 
 #define MAIN
-#define DEBUG
+//#define DEBUG
 
 #ifdef DEBUG
 #include "TestyJednostkowe.h"

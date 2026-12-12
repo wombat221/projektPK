@@ -3,12 +3,15 @@
 
 #include <QMainWindow>
 #include "Uslugi.h"
+#include "UstawieniaARX.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
+
+class UstawieniaARX;
 
 class MainWindow : public QMainWindow
 {
@@ -19,7 +22,7 @@ public:
     ~MainWindow() override;
 
 private slots:
-    void UstawieniaARX();
+    void onUstawieniaARX();
 
 private:
     void zmianaSymulacja();
@@ -30,6 +33,6 @@ private:
     void pokazGenerator();
     Uslugi m_uslugi;
     Ui::MainWindow *ui;
-    //UstawieniaARX* m_oknoARX = nullptr;
+    UstawieniaARX* m_ARX = nullptr;
 };
 #endif // MAINWINDOW_H
