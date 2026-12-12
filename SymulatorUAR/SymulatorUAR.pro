@@ -16,7 +16,8 @@ SOURCES += \
     Uslugi.cpp \
     ZegarSymulacji.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    UstawieniaARX.cpp
 
 HEADERS += \
     Generator.h \
@@ -28,7 +29,8 @@ HEADERS += \
     Uslugi.h \
     ZegarSymulacji.h \
     json.hpp \
-    mainwindow.h
+    mainwindow.h \
+    UstawieniaARX.h
 
 FORMS += \
     UstawieniaARX.ui \

@@ -1,7 +1,11 @@
 
 
 #define MAIN
+<<<<<<< HEAD
 
+=======
+//#define DEBUG
+>>>>>>> 91ff8df1a707ef902718b311d8449648a1595c92
 
 #ifdef DEBUG
 #include "TestyJednostkowe.h"

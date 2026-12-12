@@ -1,6 +1,6 @@
 #include "ModelARX.h"
 #include <algorithm>
-
+#include <stdexcept>
 
 ModelARX::ModelARX(const Dane& d) {
     setModel(d);

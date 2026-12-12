@@ -1,14 +1,15 @@
 #pragma once
 
 #include <QDialog>
-//#include "ui_ustawieniaARX.h"
+#include "ui_UstawieniaARX.h"
 
-class UstawieniaArxDialog : public QDialog {
+class UstawieniaARX : public QDialog {
     Q_OBJECT
+
 public:
-    explicit UstawieniaArxDialog(QWidget* parent = nullptr);
-    ~UstawieniaArxDialog() override;
+    explicit UstawieniaARX(QWidget* parent = nullptr);
+    ~UstawieniaARX() override;
 
 private:
-    //Ui::UstawieniaARX* ui;
+    Ui::UstawieniaARX* ui;
 };
