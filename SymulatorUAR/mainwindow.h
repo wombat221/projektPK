@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "Uslugi.h"
 #include "UstawieniaARX.h"
+#include "qcustomplot.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
