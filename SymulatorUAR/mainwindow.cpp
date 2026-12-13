@@ -62,7 +62,7 @@ void MainWindow::pokazPID()
 }
 
 
-void MainWindow::zmianaGenerator() 
+void MainWindow::zmianaGenerator()
 {
     Generator::Dane d;
     d.typ = static_cast<Generator::Typ>(ui->sygnal->currentIndex());

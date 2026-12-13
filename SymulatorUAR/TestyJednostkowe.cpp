@@ -3,13 +3,14 @@
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
-#include <numeric>
 #include <cmath>
 
 
 #include "Uslugi.h"
 
 size_t Testy::s_poprawneTesty = 0;
+
+
 
 
 
@@ -30,7 +31,7 @@ Testy::TestyTab Testy::s_TestyTab = {
 	}},
 
 	{ "ModelARX (-0.4 | 0.6 | 1 | 0 ) -> test skoku jednostkowego nr 1",
-	[]() {
+    []() {
 		ModelARX instancjaTestowa({ -0.4 }, { 0.6 }, 1, 0);
 		constexpr size_t LICZ_ITER = 30;
 		std::vector<double> sygWe(LICZ_ITER + 1);
@@ -508,6 +509,7 @@ Testy::TestyTab Testy::s_TestyTab = {
 		myAssert(spodz, fakt);
 	}}
 };
+
 
 
 
