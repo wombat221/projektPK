@@ -84,6 +84,7 @@ void MainWindow::zmianaGenerator()
     Generator::Dane d;
     d.typ = static_cast<Generator::Typ>(ui->sygnal->currentIndex());
     d.amplituda = ui->amplituda->value();
+    //
     d.wypelnienie = ui->wypelnienie->value();
     d.skladowaStala = ui->stala->value();
     m_uslugi.setGenerator(d);
