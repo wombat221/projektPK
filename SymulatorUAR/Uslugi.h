@@ -47,9 +47,6 @@ public:
     void resetWszystko();
 
 
-
-public:
-
     void startSymulacji() { m_zegar.start(); }
     void stopSymulacji()  { m_zegar.stop(); }
 

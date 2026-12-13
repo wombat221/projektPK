@@ -13,7 +13,8 @@ void Uslugi::zaktualizujOkresGeneratora() {
         Generator::Dane d = m_generator->getDane();
         d.probki = m_zegar.obliczOkresDyskretny();
         m_generator->setGenerator(d);
-    }
+    } else
+        throw std::invalid_argument("brak generatora");
 }
 
 Uslugi::wynikiSymulacji Uslugi::symulujKrok() {

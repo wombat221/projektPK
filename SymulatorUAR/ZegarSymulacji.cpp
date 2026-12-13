@@ -4,12 +4,13 @@
 
 
 ZegarSymulacji::ZegarSymulacji(QObject* parent)
+    : QObject(parent)
 {
      connect(&timer,&QTimer::timeout,this,&ZegarSymulacji::timeout);
 }
 
 ZegarSymulacji::ZegarSymulacji(const Dane& d,QObject* parent)
-    : QObject(parent)
+    : ZegarSymulacji(parent)
 {
     setZegar(d);
 }
