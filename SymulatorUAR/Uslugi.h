@@ -53,7 +53,7 @@ public:
 signals:
     void krokWykonany(const Uslugi::wynikiSymulacji& wyniki);
 
-public slots:
+private slots:
     void wykonajKrok();
 
 private:
@@ -62,7 +62,4 @@ private:
     ZegarSymulacji m_zegar;
 
     void zaktualizujOkresGeneratora();
-
-
-
 };
