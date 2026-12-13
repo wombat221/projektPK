@@ -42,14 +42,14 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::zmianaSymulacja() 
+void MainWindow::zmianaSymulacja()
 {
     ZegarSymulacji::Dane d;
     d.interwalMs = ui->interwal->value();
     d.oknoSymulacji = ui->okno->value();
     m_uslugi.setZegar(d);
 };
-void MainWindow::pokazSymulacja() 
+void MainWindow::pokazSymulacja()
 {
     const auto d = m_uslugi.getZegarDane();
     const QSignalBlocker b1(ui->interwal), b2(ui->okno);
@@ -87,19 +87,15 @@ void MainWindow::zmianaGenerator()
     d.wypelnienie = ui->wypelnienie->value();
     d.skladowaStala = ui->stala->value();
     m_uslugi.setGenerator(d);
-    auto z = m_uslugi.getZegarDane();
-    z.okresS - ui->okres->value();
-    m_uslugi.setZegar(z);
 };
 
 void MainWindow::pokazGenerator()
 {
     const auto d = m_uslugi.getGeneratorDane();
-    const auto z = m_uslugi.getZegarDane();
-    const QSignalBlocker b1(ui->sygnal), b2(ui->amplituda), b3(ui->okres), b4(ui->wypelnienie), b5(ui->stala);
+    const QSignalBlocker b1(ui->sygnal), b2(ui->amplituda), b4(ui->wypelnienie), b5(ui->stala);
     ui->sygnal->setCurrentIndex(static_cast<int>(d.typ));
     ui->amplituda->setValue(d.amplituda);
-    ui->okres->setValue(z.okresS);
+    //ui->okres
     ui->wypelnienie->setValue(d.wypelnienie);
     ui->stala->setValue(d.skladowaStala);
 };
