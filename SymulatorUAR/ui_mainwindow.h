@@ -24,6 +24,7 @@
 #include <QtWidgets/QSpinBox>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QWidget>
+#include "qcustomplot.h"
 
 QT_BEGIN_NAMESPACE
 
@@ -91,6 +92,7 @@ public:
     QPushButton *reset;
     QPushButton *zapisz;
     QPushButton *wczytaj;
+    QCustomPlot *wykresSinus;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -476,6 +478,9 @@ public:
 
         gridLayout_3->addWidget(symulacja, 0, 0, 1, 1);
 
+        wykresSinus = new QCustomPlot(centralwidget);
+        wykresSinus->setObjectName("wykresSinus");
+        wykresSinus->setGeometry(QRect(410, 40, 521, 271));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");

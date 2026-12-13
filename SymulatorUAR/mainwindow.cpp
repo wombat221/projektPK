@@ -86,16 +86,19 @@ void MainWindow::zmianaGenerator()
     d.amplituda = ui->amplituda->value();
     d.wypelnienie = ui->wypelnienie->value();
     d.skladowaStala = ui->stala->value();
+    const auto z = m_zegar->getDane();
+    d.probki = m_zegar->obliczOkresDyskretny();
     m_uslugi.setGenerator(d);
 };
 
 void MainWindow::pokazGenerator()
 {
     const auto d = m_uslugi.getGeneratorDane();
-    const QSignalBlocker b1(ui->sygnal), b2(ui->amplituda), b4(ui->wypelnienie), b5(ui->stala);
+    const auto z = m_uslugi.getZegarDane();
+    const QSignalBlocker b1(ui->sygnal), b2(ui->amplituda), b3(ui->okres), b4(ui->wypelnienie), b5(ui->stala);
     ui->sygnal->setCurrentIndex(static_cast<int>(d.typ));
     ui->amplituda->setValue(d.amplituda);
-    //ui->okres
+    ui->okres->setValue(z.okresS);
     ui->wypelnienie->setValue(d.wypelnienie);
     ui->stala->setValue(d.skladowaStala);
 };
