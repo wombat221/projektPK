@@ -63,6 +63,6 @@ private:
 
     void zaktualizujOkresGeneratora();
 
-    int getProbkiOkna() const { return m_zegar.getProbkiOkna(); }
+
 
 };
