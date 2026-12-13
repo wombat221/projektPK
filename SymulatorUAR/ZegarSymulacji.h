@@ -27,7 +27,6 @@ public:
     Dane getDane() const;
 
     int obliczOkresDyskretny() const;
-    int getProbkiOkna() const;
 
     void start(){
         timer.start(m_interwalMs);

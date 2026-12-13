@@ -36,7 +36,23 @@ int ZegarSymulacji::obliczOkresDyskretny() const {
     return std::max(1, probki);
 }
 
-int ZegarSymulacji::getProbkiOkna() const {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*int ZegarSymulacji::getProbkiOkna() const {
     int probki = static_cast<int>(std::round(m_oknoSymulacji * 1000.0 / m_interwalMs));
     return std::max(1, probki);
-}
+}*/
