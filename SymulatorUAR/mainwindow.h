@@ -11,7 +11,6 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
-class UstawieniaARX;
 
 class MainWindow : public QMainWindow
 {
@@ -34,6 +33,7 @@ private:
     Uslugi m_uslugi;
     Ui::MainWindow *ui;
     UstawieniaARX* m_ARX = nullptr;
-
+    ZegarSymulacji* m_zegar = nullptr;
+    RegulatorPID* m_PID = nullptr;
 };
 #endif // MAINWINDOW_H

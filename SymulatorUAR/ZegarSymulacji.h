@@ -37,6 +37,13 @@ public:
         timer.stop();
     }
 
+    void reset() {
+        timer.stop();
+        m_interwalMs = 50;
+        m_okresS = 10.0;
+        m_oknoSymulacji = 10.0;
+    }
+
 signals:
     void timeout();
 

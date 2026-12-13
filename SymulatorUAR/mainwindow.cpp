@@ -7,6 +7,16 @@ MainWindow::MainWindow(QWidget* parent)
 {
     ui->setupUi(this);
 
+    pokazSymulacja();
+
+    for (auto* s : { ui->interwal, ui->okno }) {
+        s->setKeyboardTracking(false);
+        connect(s, &QSpinBox::valueChanged, this, &MainWindow::zmianaSymulacja);
+    }
+    connect(ui->start, &QPushButton::clicked, this, [this]() { m_zegar->start(); });
+    connect(ui->stop, &QPushButton::clicked, this, [this]() { m_zegar->stop(); });
+    connect(ui->reset, &QPushButton::clicked, this, [this]() { m_zegar->reset(); });
+
     pokazPID();
     for (auto* s : { ui->wzmocnienie, ui->stalaCalkowania, ui->stalaRozniczkowania }) {
         s->setKeyboardTracking(false);
@@ -14,6 +24,7 @@ MainWindow::MainWindow(QWidget* parent)
     }
     connect(ui->calkowanie, &QComboBox::currentIndexChanged,
         this, &MainWindow::zmianaPID);
+    connect(ui->resetPamieciCalki, &QPushButton::clicked, this, [this]() {m_PID->resetPamiecCalki(); });
 
     pokazGenerator();
     connect(ui->sygnal, &QComboBox::currentIndexChanged,
@@ -33,11 +44,17 @@ MainWindow::~MainWindow()
 
 void MainWindow::zmianaSymulacja() 
 {
-
+    ZegarSymulacji::Dane d;
+    d.interwalMs = ui->interwal->value();
+    d.oknoSymulacji = ui->okno->value();
+    m_uslugi.setZegar(d);
 };
 void MainWindow::pokazSymulacja() 
 {
-
+    const auto d = m_uslugi.getZegarDane();
+    const QSignalBlocker b1(ui->interwal), b2(ui->okno);
+    ui->interwal->setValue(d.interwalMs);
+    ui->okno->setValue(d.oknoSymulacji);
 };
 
 
@@ -67,7 +84,7 @@ void MainWindow::zmianaGenerator()
     Generator::Dane d;
     d.typ = static_cast<Generator::Typ>(ui->sygnal->currentIndex());
     d.amplituda = ui->amplituda->value();
-    //d.probki = ui->
+    //
     d.wypelnienie = ui->wypelnienie->value();
     d.skladowaStala = ui->stala->value();
     m_uslugi.setGenerator(d);
@@ -88,8 +105,8 @@ void MainWindow::pokazGenerator()
 void MainWindow::onUstawieniaARX()
 {
     if (!m_ARX) {
-        m_ARX = new UstawieniaARX(this);
+        m_ARX = new UstawieniaARX(m_uslugi,this);
     }
-
+    m_ARX->pokazARX();
     m_ARX->exec();
 }

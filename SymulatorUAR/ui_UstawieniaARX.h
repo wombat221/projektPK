@@ -93,14 +93,14 @@ public:
     QPushButton *anuluj;
     QPushButton *zatwierdz;
 
-    void setupUi(QDialog *Dialog)
+    void setupUi(QDialog *UstawieniaARX)
     {
-        if (Dialog->objectName().isEmpty())
-            Dialog->setObjectName("Dialog");
-        Dialog->resize(545, 517);
-        gridLayout_6 = new QGridLayout(Dialog);
+        if (UstawieniaARX->objectName().isEmpty())
+            UstawieniaARX->setObjectName("UstawieniaARX");
+        UstawieniaARX->resize(545, 517);
+        gridLayout_6 = new QGridLayout(UstawieniaARX);
         gridLayout_6->setObjectName("gridLayout_6");
-        wielomianA = new QGroupBox(Dialog);
+        wielomianA = new QGroupBox(UstawieniaARX);
         wielomianA->setObjectName("wielomianA");
         wielomianA->setMinimumSize(QSize(240, 120));
         gridLayout = new QGridLayout(wielomianA);
@@ -193,7 +193,7 @@ public:
 
         gridLayout_6->addWidget(wielomianA, 0, 0, 1, 1);
 
-        wielomianB = new QGroupBox(Dialog);
+        wielomianB = new QGroupBox(UstawieniaARX);
         wielomianB->setObjectName("wielomianB");
         wielomianB->setMinimumSize(QSize(240, 120));
         gridLayout_3 = new QGridLayout(wielomianB);
@@ -282,7 +282,7 @@ public:
 
         gridLayout_6->addWidget(wielomianB, 0, 1, 1, 1);
 
-        sterowanieU = new QGroupBox(Dialog);
+        sterowanieU = new QGroupBox(UstawieniaARX);
         sterowanieU->setObjectName("sterowanieU");
         sterowanieU->setMinimumSize(QSize(240, 120));
         gridLayout_4 = new QGridLayout(sterowanieU);
@@ -339,7 +339,7 @@ public:
 
         gridLayout_6->addWidget(sterowanieU, 1, 0, 1, 1);
 
-        sterowanieY = new QGroupBox(Dialog);
+        sterowanieY = new QGroupBox(UstawieniaARX);
         sterowanieY->setObjectName("sterowanieY");
         sterowanieY->setMinimumSize(QSize(240, 120));
         gridLayout_5 = new QGridLayout(sterowanieY);
@@ -396,7 +396,7 @@ public:
 
         gridLayout_6->addWidget(sterowanieY, 1, 1, 1, 1);
 
-        groupBox_3 = new QGroupBox(Dialog);
+        groupBox_3 = new QGroupBox(UstawieniaARX);
         groupBox_3->setObjectName("groupBox_3");
         groupBox_3->setMinimumSize(QSize(500, 90));
         formLayout = new QFormLayout(groupBox_3);
@@ -450,13 +450,13 @@ public:
 
         horizontalLayout_16 = new QHBoxLayout();
         horizontalLayout_16->setObjectName("horizontalLayout_16");
-        anuluj = new QPushButton(Dialog);
+        anuluj = new QPushButton(UstawieniaARX);
         anuluj->setObjectName("anuluj");
         anuluj->setMinimumSize(QSize(250, 30));
 
         horizontalLayout_16->addWidget(anuluj);
 
-        zatwierdz = new QPushButton(Dialog);
+        zatwierdz = new QPushButton(UstawieniaARX);
         zatwierdz->setObjectName("zatwierdz");
         zatwierdz->setMinimumSize(QSize(250, 30));
 
@@ -466,14 +466,14 @@ public:
         gridLayout_6->addLayout(horizontalLayout_16, 3, 0, 1, 2);
 
 
-        retranslateUi(Dialog);
+        retranslateUi(UstawieniaARX);
 
-        QMetaObject::connectSlotsByName(Dialog);
+        QMetaObject::connectSlotsByName(UstawieniaARX);
     } // setupUi
 
-    void retranslateUi(QDialog *Dialog)
+    void retranslateUi(QDialog *UstawieniaARX)
     {
-        Dialog->setWindowTitle(QCoreApplication::translate("UstawieniaARX", "Dialog", nullptr));
+        UstawieniaARX->setWindowTitle(QCoreApplication::translate("UstawieniaARX", "Dialog", nullptr));
         wielomianA->setTitle(QCoreApplication::translate("UstawieniaARX", "Wielomian A", nullptr));
         Wspolczynnik1A->setText(QCoreApplication::translate("UstawieniaARX", "Wsp\303\263\305\202czynnik 1", nullptr));
         Wspolczynnik2A->setText(QCoreApplication::translate("UstawieniaARX", "Wsp\303\263\305\202czynnik 2", nullptr));

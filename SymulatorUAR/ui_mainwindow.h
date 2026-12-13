@@ -52,23 +52,6 @@ public:
     QSpacerItem *horizontalSpacer_7;
     QComboBox *calkowanie;
     QPushButton *resetPamieciCalki;
-    QGroupBox *symulacja;
-    QGridLayout *gridLayout_5;
-    QHBoxLayout *horizontalLayout_3;
-    QLabel *Interwal;
-    QSpacerItem *horizontalSpacer;
-    QSpinBox *interwal;
-    QHBoxLayout *horizontalLayout_4;
-    QLabel *Okno;
-    QSpacerItem *horizontalSpacer_2;
-    QSpinBox *okno;
-    QGridLayout *gridLayout;
-    QPushButton *start;
-    QPushButton *stop;
-    QPushButton *reset;
-    QPushButton *zapisz;
-    QPushButton *wczytaj;
-    QPushButton *ustawieniaARX;
     QGroupBox *generator;
     QGridLayout *gridLayout_2;
     QHBoxLayout *horizontalLayout_8;
@@ -91,6 +74,23 @@ public:
     QLabel *Stala;
     QSpacerItem *horizontalSpacer_11;
     QDoubleSpinBox *stala;
+    QPushButton *ustawieniaARX;
+    QGroupBox *symulacja;
+    QGridLayout *gridLayout_5;
+    QHBoxLayout *horizontalLayout;
+    QLabel *Interwal;
+    QSpacerItem *horizontalSpacer;
+    QSpinBox *interwal;
+    QHBoxLayout *horizontalLayout_2;
+    QLabel *Okno;
+    QSpacerItem *horizontalSpacer_2;
+    QSpinBox *okno;
+    QGridLayout *gridLayout;
+    QPushButton *start;
+    QPushButton *stop;
+    QPushButton *reset;
+    QPushButton *zapisz;
+    QPushButton *wczytaj;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -103,7 +103,7 @@ public:
         centralwidget->setObjectName("centralwidget");
         ustawienia = new QGroupBox(centralwidget);
         ustawienia->setObjectName("ustawienia");
-        ustawienia->setGeometry(QRect(11, 11, 358, 800));
+        ustawienia->setGeometry(QRect(11, 11, 371, 800));
         QSizePolicy sizePolicy(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Preferred);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
@@ -226,122 +226,6 @@ public:
 
 
         gridLayout_3->addWidget(regulatorPID, 1, 0, 1, 1);
-
-        symulacja = new QGroupBox(ustawienia);
-        symulacja->setObjectName("symulacja");
-        symulacja->setMinimumSize(QSize(300, 160));
-        gridLayout_5 = new QGridLayout(symulacja);
-        gridLayout_5->setObjectName("gridLayout_5");
-        horizontalLayout_3 = new QHBoxLayout();
-        horizontalLayout_3->setObjectName("horizontalLayout_3");
-        Interwal = new QLabel(symulacja);
-        Interwal->setObjectName("Interwal");
-
-        horizontalLayout_3->addWidget(Interwal);
-
-        horizontalSpacer = new QSpacerItem(93, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_3->addItem(horizontalSpacer);
-
-        interwal = new QSpinBox(symulacja);
-        interwal->setObjectName("interwal");
-        sizePolicy.setHeightForWidth(interwal->sizePolicy().hasHeightForWidth());
-        interwal->setSizePolicy(sizePolicy);
-        interwal->setMinimumSize(QSize(100, 30));
-        interwal->setKeyboardTracking(false);
-        interwal->setMinimum(10);
-        interwal->setMaximum(200);
-        interwal->setSingleStep(5);
-
-        horizontalLayout_3->addWidget(interwal);
-
-
-        gridLayout_5->addLayout(horizontalLayout_3, 0, 0, 1, 1);
-
-        horizontalLayout_4 = new QHBoxLayout();
-        horizontalLayout_4->setObjectName("horizontalLayout_4");
-        Okno = new QLabel(symulacja);
-        Okno->setObjectName("Okno");
-
-        horizontalLayout_4->addWidget(Okno);
-
-        horizontalSpacer_2 = new QSpacerItem(58, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_4->addItem(horizontalSpacer_2);
-
-        okno = new QSpinBox(symulacja);
-        okno->setObjectName("okno");
-        sizePolicy.setHeightForWidth(okno->sizePolicy().hasHeightForWidth());
-        okno->setSizePolicy(sizePolicy);
-        okno->setMinimumSize(QSize(100, 30));
-        okno->setMouseTracking(false);
-        okno->setKeyboardTracking(false);
-        okno->setMinimum(1);
-        okno->setMaximum(30);
-
-        horizontalLayout_4->addWidget(okno);
-
-
-        gridLayout_5->addLayout(horizontalLayout_4, 1, 0, 1, 1);
-
-        gridLayout = new QGridLayout();
-        gridLayout->setObjectName("gridLayout");
-        start = new QPushButton(symulacja);
-        start->setObjectName("start");
-        sizePolicy.setHeightForWidth(start->sizePolicy().hasHeightForWidth());
-        start->setSizePolicy(sizePolicy);
-        start->setMinimumSize(QSize(90, 30));
-
-        gridLayout->addWidget(start, 0, 0, 1, 1);
-
-        stop = new QPushButton(symulacja);
-        stop->setObjectName("stop");
-        sizePolicy.setHeightForWidth(stop->sizePolicy().hasHeightForWidth());
-        stop->setSizePolicy(sizePolicy);
-        stop->setMinimumSize(QSize(90, 30));
-
-        gridLayout->addWidget(stop, 0, 1, 1, 2);
-
-        reset = new QPushButton(symulacja);
-        reset->setObjectName("reset");
-        sizePolicy.setHeightForWidth(reset->sizePolicy().hasHeightForWidth());
-        reset->setSizePolicy(sizePolicy);
-        reset->setMinimumSize(QSize(90, 30));
-
-        gridLayout->addWidget(reset, 0, 3, 1, 1);
-
-        zapisz = new QPushButton(symulacja);
-        zapisz->setObjectName("zapisz");
-        sizePolicy.setHeightForWidth(zapisz->sizePolicy().hasHeightForWidth());
-        zapisz->setSizePolicy(sizePolicy);
-        zapisz->setMinimumSize(QSize(136, 30));
-
-        gridLayout->addWidget(zapisz, 1, 0, 1, 2);
-
-        wczytaj = new QPushButton(symulacja);
-        wczytaj->setObjectName("wczytaj");
-        sizePolicy.setHeightForWidth(wczytaj->sizePolicy().hasHeightForWidth());
-        wczytaj->setSizePolicy(sizePolicy);
-        wczytaj->setMinimumSize(QSize(136, 30));
-
-        gridLayout->addWidget(wczytaj, 1, 2, 1, 2);
-
-
-        gridLayout_5->addLayout(gridLayout, 2, 0, 1, 1);
-
-
-        gridLayout_3->addWidget(symulacja, 0, 0, 1, 1);
-
-        ustawieniaARX = new QPushButton(ustawienia);
-        ustawieniaARX->setObjectName("ustawieniaARX");
-        QSizePolicy sizePolicy1(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Fixed);
-        sizePolicy1.setHorizontalStretch(0);
-        sizePolicy1.setVerticalStretch(0);
-        sizePolicy1.setHeightForWidth(ustawieniaARX->sizePolicy().hasHeightForWidth());
-        ustawieniaARX->setSizePolicy(sizePolicy1);
-        ustawieniaARX->setMinimumSize(QSize(330, 60));
-
-        gridLayout_3->addWidget(ustawieniaARX, 3, 0, 1, 1);
 
         generator = new QGroupBox(ustawienia);
         generator->setObjectName("generator");
@@ -474,10 +358,126 @@ public:
 
         gridLayout_3->addWidget(generator, 2, 0, 1, 1);
 
+        ustawieniaARX = new QPushButton(ustawienia);
+        ustawieniaARX->setObjectName("ustawieniaARX");
+        QSizePolicy sizePolicy1(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Fixed);
+        sizePolicy1.setHorizontalStretch(0);
+        sizePolicy1.setVerticalStretch(0);
+        sizePolicy1.setHeightForWidth(ustawieniaARX->sizePolicy().hasHeightForWidth());
+        ustawieniaARX->setSizePolicy(sizePolicy1);
+        ustawieniaARX->setMinimumSize(QSize(330, 60));
+
+        gridLayout_3->addWidget(ustawieniaARX, 3, 0, 1, 1);
+
+        symulacja = new QGroupBox(ustawienia);
+        symulacja->setObjectName("symulacja");
+        symulacja->setMinimumSize(QSize(300, 150));
+        gridLayout_5 = new QGridLayout(symulacja);
+        gridLayout_5->setObjectName("gridLayout_5");
+        horizontalLayout = new QHBoxLayout();
+        horizontalLayout->setObjectName("horizontalLayout");
+        Interwal = new QLabel(symulacja);
+        Interwal->setObjectName("Interwal");
+
+        horizontalLayout->addWidget(Interwal);
+
+        horizontalSpacer = new QSpacerItem(93, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout->addItem(horizontalSpacer);
+
+        interwal = new QSpinBox(symulacja);
+        interwal->setObjectName("interwal");
+        sizePolicy.setHeightForWidth(interwal->sizePolicy().hasHeightForWidth());
+        interwal->setSizePolicy(sizePolicy);
+        interwal->setMinimumSize(QSize(100, 30));
+        interwal->setKeyboardTracking(false);
+        interwal->setMinimum(10);
+        interwal->setMaximum(200);
+        interwal->setSingleStep(5);
+
+        horizontalLayout->addWidget(interwal);
+
+
+        gridLayout_5->addLayout(horizontalLayout, 0, 0, 1, 1);
+
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        Okno = new QLabel(symulacja);
+        Okno->setObjectName("Okno");
+
+        horizontalLayout_2->addWidget(Okno);
+
+        horizontalSpacer_2 = new QSpacerItem(58, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_2->addItem(horizontalSpacer_2);
+
+        okno = new QSpinBox(symulacja);
+        okno->setObjectName("okno");
+        sizePolicy.setHeightForWidth(okno->sizePolicy().hasHeightForWidth());
+        okno->setSizePolicy(sizePolicy);
+        okno->setMinimumSize(QSize(100, 30));
+        okno->setMouseTracking(false);
+        okno->setKeyboardTracking(false);
+        okno->setMinimum(1);
+        okno->setMaximum(30);
+
+        horizontalLayout_2->addWidget(okno);
+
+
+        gridLayout_5->addLayout(horizontalLayout_2, 1, 0, 1, 1);
+
+        gridLayout = new QGridLayout();
+        gridLayout->setObjectName("gridLayout");
+        start = new QPushButton(symulacja);
+        start->setObjectName("start");
+        sizePolicy.setHeightForWidth(start->sizePolicy().hasHeightForWidth());
+        start->setSizePolicy(sizePolicy);
+        start->setMinimumSize(QSize(90, 30));
+
+        gridLayout->addWidget(start, 0, 0, 1, 1);
+
+        stop = new QPushButton(symulacja);
+        stop->setObjectName("stop");
+        sizePolicy.setHeightForWidth(stop->sizePolicy().hasHeightForWidth());
+        stop->setSizePolicy(sizePolicy);
+        stop->setMinimumSize(QSize(90, 30));
+
+        gridLayout->addWidget(stop, 0, 1, 1, 2);
+
+        reset = new QPushButton(symulacja);
+        reset->setObjectName("reset");
+        sizePolicy.setHeightForWidth(reset->sizePolicy().hasHeightForWidth());
+        reset->setSizePolicy(sizePolicy);
+        reset->setMinimumSize(QSize(90, 30));
+
+        gridLayout->addWidget(reset, 0, 3, 1, 1);
+
+        zapisz = new QPushButton(symulacja);
+        zapisz->setObjectName("zapisz");
+        sizePolicy.setHeightForWidth(zapisz->sizePolicy().hasHeightForWidth());
+        zapisz->setSizePolicy(sizePolicy);
+        zapisz->setMinimumSize(QSize(136, 30));
+
+        gridLayout->addWidget(zapisz, 1, 0, 1, 2);
+
+        wczytaj = new QPushButton(symulacja);
+        wczytaj->setObjectName("wczytaj");
+        sizePolicy.setHeightForWidth(wczytaj->sizePolicy().hasHeightForWidth());
+        wczytaj->setSizePolicy(sizePolicy);
+        wczytaj->setMinimumSize(QSize(136, 30));
+
+        gridLayout->addWidget(wczytaj, 1, 2, 1, 2);
+
+
+        gridLayout_5->addLayout(gridLayout, 2, 0, 1, 1);
+
+
+        gridLayout_3->addWidget(symulacja, 0, 0, 1, 1);
+
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1068, 21));
+        menubar->setGeometry(QRect(0, 0, 1068, 25));
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -502,15 +502,6 @@ public:
 
         calkowanie->setCurrentText(QCoreApplication::translate("MainWindow", "Sta\305\202a przed sum\304\205", nullptr));
         resetPamieciCalki->setText(QCoreApplication::translate("MainWindow", "Resetuj pami\304\231\304\207 ca\305\202ki", nullptr));
-        symulacja->setTitle(QCoreApplication::translate("MainWindow", "Symulacja", nullptr));
-        Interwal->setText(QCoreApplication::translate("MainWindow", "Interwal [ms]", nullptr));
-        Okno->setText(QCoreApplication::translate("MainWindow", "Okno obserwacji [s]", nullptr));
-        start->setText(QCoreApplication::translate("MainWindow", "Start", nullptr));
-        stop->setText(QCoreApplication::translate("MainWindow", "Stop", nullptr));
-        reset->setText(QCoreApplication::translate("MainWindow", "Reset", nullptr));
-        zapisz->setText(QCoreApplication::translate("MainWindow", "Zapisz", nullptr));
-        wczytaj->setText(QCoreApplication::translate("MainWindow", "Wczytaj", nullptr));
-        ustawieniaARX->setText(QCoreApplication::translate("MainWindow", "Ustawienia ARX", nullptr));
         generator->setTitle(QCoreApplication::translate("MainWindow", "Generator", nullptr));
         Sygnal->setText(QCoreApplication::translate("MainWindow", "Sygna\305\202", nullptr));
         sygnal->setItemText(0, QCoreApplication::translate("MainWindow", "Prostok\304\205tny", nullptr));
@@ -520,6 +511,15 @@ public:
         Okres->setText(QCoreApplication::translate("MainWindow", "Okres [s]", nullptr));
         Wypelnienie->setText(QCoreApplication::translate("MainWindow", "Wypelnienie", nullptr));
         Stala->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a sk\305\202adowa", nullptr));
+        ustawieniaARX->setText(QCoreApplication::translate("MainWindow", "Ustawienia ARX", nullptr));
+        symulacja->setTitle(QCoreApplication::translate("MainWindow", "Symulacja", nullptr));
+        Interwal->setText(QCoreApplication::translate("MainWindow", "Interwal [ms]", nullptr));
+        Okno->setText(QCoreApplication::translate("MainWindow", "Okno obserwacji [s]", nullptr));
+        start->setText(QCoreApplication::translate("MainWindow", "Start", nullptr));
+        stop->setText(QCoreApplication::translate("MainWindow", "Stop", nullptr));
+        reset->setText(QCoreApplication::translate("MainWindow", "Reset", nullptr));
+        zapisz->setText(QCoreApplication::translate("MainWindow", "Zapisz", nullptr));
+        wczytaj->setText(QCoreApplication::translate("MainWindow", "Wczytaj", nullptr));
     } // retranslateUi
 
 };
