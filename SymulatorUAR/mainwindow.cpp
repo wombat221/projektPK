@@ -84,12 +84,12 @@ void MainWindow::zmianaGenerator()
     Generator::Dane d;
     d.typ = static_cast<Generator::Typ>(ui->sygnal->currentIndex());
     d.amplituda = ui->amplituda->value();
-    //
     d.wypelnienie = ui->wypelnienie->value();
     d.skladowaStala = ui->stala->value();
-    const auto z = m_zegar->getDane();
-    d.probki = m_zegar->obliczOkresDyskretny();
+    auto z = m_uslugi.getZegarDane();
+    z.okresS = ui->okres->value();
     m_uslugi.setGenerator(d);
+    m_uslugi.setZegar(z);
 };
 
 void MainWindow::pokazGenerator()
