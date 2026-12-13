@@ -1,4 +1,4 @@
-QT += widgets
+QT += widgets printsupport
 Qt += charts
 CONFIG += c++17
 
@@ -17,7 +17,8 @@ SOURCES += \
     ZegarSymulacji.cpp \
     main.cpp \
     mainwindow.cpp \
-    UstawieniaARX.cpp
+    UstawieniaARX.cpp \
+    qcustomplot.cpp
 
 HEADERS += \
     Generator.h \
@@ -30,7 +31,8 @@ HEADERS += \
     ZegarSymulacji.h \
     json.hpp \
     mainwindow.h \
-    UstawieniaARX.h
+    UstawieniaARX.h \
+    qcustomplot.h
 
 FORMS += \
     UstawieniaARX.ui \

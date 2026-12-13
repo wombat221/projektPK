@@ -110,3 +110,5 @@ void MainWindow::onUstawieniaARX()
     m_ARX->pokazARX();
     m_ARX->exec();
 }
+
+

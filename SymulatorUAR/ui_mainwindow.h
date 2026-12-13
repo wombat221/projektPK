@@ -394,6 +394,7 @@ public:
         interwal->setMinimum(10);
         interwal->setMaximum(200);
         interwal->setSingleStep(5);
+        interwal->setValue(10);
 
         horizontalLayout->addWidget(interwal);
 
@@ -420,6 +421,7 @@ public:
         okno->setKeyboardTracking(false);
         okno->setMinimum(1);
         okno->setMaximum(30);
+        okno->setValue(1);
 
         horizontalLayout_2->addWidget(okno);
 
