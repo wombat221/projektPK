@@ -13,6 +13,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDoubleSpinBox>
+#include <QtWidgets/QFormLayout>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QGroupBox>
 #include <QtWidgets/QHBoxLayout>
@@ -32,27 +33,10 @@ class Ui_MainWindow
 {
 public:
     QWidget *centralwidget;
+    QFormLayout *formLayout;
     QGroupBox *ustawienia;
     QGridLayout *gridLayout_3;
-    QGroupBox *regulatorPID;
-    QGridLayout *gridLayout_4;
-    QHBoxLayout *horizontalLayout_5;
-    QLabel *Wzmocnienie;
-    QSpacerItem *horizontalSpacer_3;
-    QDoubleSpinBox *wzmocnienie;
-    QHBoxLayout *horizontalLayout_6;
-    QLabel *StalaCalkowania;
-    QSpacerItem *horizontalSpacer_4;
-    QDoubleSpinBox *stalaCalkowania;
-    QHBoxLayout *horizontalLayout_7;
-    QLabel *StalaRozniczkowania;
-    QSpacerItem *horizontalSpacer_5;
-    QDoubleSpinBox *stalaRozniczkowania;
-    QHBoxLayout *horizontalLayout_9;
-    QLabel *Calkowanie;
-    QSpacerItem *horizontalSpacer_7;
-    QComboBox *calkowanie;
-    QPushButton *resetPamieciCalki;
+    QPushButton *ustawieniaARX;
     QGroupBox *generator;
     QGridLayout *gridLayout_2;
     QHBoxLayout *horizontalLayout_8;
@@ -75,7 +59,25 @@ public:
     QLabel *Stala;
     QSpacerItem *horizontalSpacer_11;
     QDoubleSpinBox *stala;
-    QPushButton *ustawieniaARX;
+    QGroupBox *regulatorPID;
+    QGridLayout *gridLayout_4;
+    QHBoxLayout *horizontalLayout_6;
+    QLabel *StalaCalkowania;
+    QSpacerItem *horizontalSpacer_4;
+    QDoubleSpinBox *stalaCalkowania;
+    QPushButton *resetPamieciCalki;
+    QHBoxLayout *horizontalLayout_9;
+    QLabel *Calkowanie;
+    QSpacerItem *horizontalSpacer_7;
+    QComboBox *calkowanie;
+    QHBoxLayout *horizontalLayout_7;
+    QLabel *StalaRozniczkowania;
+    QSpacerItem *horizontalSpacer_5;
+    QDoubleSpinBox *stalaRozniczkowania;
+    QHBoxLayout *horizontalLayout_5;
+    QLabel *Wzmocnienie;
+    QSpacerItem *horizontalSpacer_3;
+    QDoubleSpinBox *wzmocnienie;
     QGroupBox *symulacja;
     QGridLayout *gridLayout_5;
     QHBoxLayout *horizontalLayout;
@@ -92,7 +94,7 @@ public:
     QPushButton *reset;
     QPushButton *zapisz;
     QPushButton *wczytaj;
-    QCustomPlot *wykresSinus;
+    QCustomPlot *wykresProsto;
     QMenuBar *menubar;
     QStatusBar *statusbar;
 
@@ -100,12 +102,13 @@ public:
     {
         if (MainWindow->objectName().isEmpty())
             MainWindow->setObjectName("MainWindow");
-        MainWindow->resize(1068, 843);
+        MainWindow->resize(1344, 843);
         centralwidget = new QWidget(MainWindow);
         centralwidget->setObjectName("centralwidget");
+        formLayout = new QFormLayout(centralwidget);
+        formLayout->setObjectName("formLayout");
         ustawienia = new QGroupBox(centralwidget);
         ustawienia->setObjectName("ustawienia");
-        ustawienia->setGeometry(QRect(11, 11, 371, 800));
         QSizePolicy sizePolicy(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Preferred);
         sizePolicy.setHorizontalStretch(0);
         sizePolicy.setVerticalStretch(0);
@@ -114,120 +117,16 @@ public:
         ustawienia->setMinimumSize(QSize(0, 800));
         gridLayout_3 = new QGridLayout(ustawienia);
         gridLayout_3->setObjectName("gridLayout_3");
-        regulatorPID = new QGroupBox(ustawienia);
-        regulatorPID->setObjectName("regulatorPID");
-        regulatorPID->setMinimumSize(QSize(300, 190));
-        gridLayout_4 = new QGridLayout(regulatorPID);
-        gridLayout_4->setObjectName("gridLayout_4");
-        horizontalLayout_5 = new QHBoxLayout();
-        horizontalLayout_5->setObjectName("horizontalLayout_5");
-        Wzmocnienie = new QLabel(regulatorPID);
-        Wzmocnienie->setObjectName("Wzmocnienie");
+        ustawieniaARX = new QPushButton(ustawienia);
+        ustawieniaARX->setObjectName("ustawieniaARX");
+        QSizePolicy sizePolicy1(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Fixed);
+        sizePolicy1.setHorizontalStretch(0);
+        sizePolicy1.setVerticalStretch(0);
+        sizePolicy1.setHeightForWidth(ustawieniaARX->sizePolicy().hasHeightForWidth());
+        ustawieniaARX->setSizePolicy(sizePolicy1);
+        ustawieniaARX->setMinimumSize(QSize(330, 60));
 
-        horizontalLayout_5->addWidget(Wzmocnienie);
-
-        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_5->addItem(horizontalSpacer_3);
-
-        wzmocnienie = new QDoubleSpinBox(regulatorPID);
-        wzmocnienie->setObjectName("wzmocnienie");
-        sizePolicy.setHeightForWidth(wzmocnienie->sizePolicy().hasHeightForWidth());
-        wzmocnienie->setSizePolicy(sizePolicy);
-        wzmocnienie->setMinimumSize(QSize(100, 30));
-        wzmocnienie->setKeyboardTracking(false);
-        wzmocnienie->setDecimals(1);
-        wzmocnienie->setSingleStep(0.100000000000000);
-
-        horizontalLayout_5->addWidget(wzmocnienie);
-
-
-        gridLayout_4->addLayout(horizontalLayout_5, 0, 0, 1, 1);
-
-        horizontalLayout_6 = new QHBoxLayout();
-        horizontalLayout_6->setObjectName("horizontalLayout_6");
-        StalaCalkowania = new QLabel(regulatorPID);
-        StalaCalkowania->setObjectName("StalaCalkowania");
-
-        horizontalLayout_6->addWidget(StalaCalkowania);
-
-        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_6->addItem(horizontalSpacer_4);
-
-        stalaCalkowania = new QDoubleSpinBox(regulatorPID);
-        stalaCalkowania->setObjectName("stalaCalkowania");
-        sizePolicy.setHeightForWidth(stalaCalkowania->sizePolicy().hasHeightForWidth());
-        stalaCalkowania->setSizePolicy(sizePolicy);
-        stalaCalkowania->setMinimumSize(QSize(100, 30));
-        stalaCalkowania->setKeyboardTracking(false);
-        stalaCalkowania->setDecimals(1);
-
-        horizontalLayout_6->addWidget(stalaCalkowania);
-
-
-        gridLayout_4->addLayout(horizontalLayout_6, 1, 0, 1, 1);
-
-        horizontalLayout_7 = new QHBoxLayout();
-        horizontalLayout_7->setObjectName("horizontalLayout_7");
-        StalaRozniczkowania = new QLabel(regulatorPID);
-        StalaRozniczkowania->setObjectName("StalaRozniczkowania");
-
-        horizontalLayout_7->addWidget(StalaRozniczkowania);
-
-        horizontalSpacer_5 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_7->addItem(horizontalSpacer_5);
-
-        stalaRozniczkowania = new QDoubleSpinBox(regulatorPID);
-        stalaRozniczkowania->setObjectName("stalaRozniczkowania");
-        sizePolicy.setHeightForWidth(stalaRozniczkowania->sizePolicy().hasHeightForWidth());
-        stalaRozniczkowania->setSizePolicy(sizePolicy);
-        stalaRozniczkowania->setMinimumSize(QSize(100, 30));
-        stalaRozniczkowania->setKeyboardTracking(false);
-        stalaRozniczkowania->setDecimals(1);
-        stalaRozniczkowania->setSingleStep(0.100000000000000);
-
-        horizontalLayout_7->addWidget(stalaRozniczkowania);
-
-
-        gridLayout_4->addLayout(horizontalLayout_7, 2, 0, 1, 1);
-
-        horizontalLayout_9 = new QHBoxLayout();
-        horizontalLayout_9->setObjectName("horizontalLayout_9");
-        Calkowanie = new QLabel(regulatorPID);
-        Calkowanie->setObjectName("Calkowanie");
-
-        horizontalLayout_9->addWidget(Calkowanie);
-
-        horizontalSpacer_7 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_9->addItem(horizontalSpacer_7);
-
-        calkowanie = new QComboBox(regulatorPID);
-        calkowanie->addItem(QString());
-        calkowanie->addItem(QString());
-        calkowanie->setObjectName("calkowanie");
-        sizePolicy.setHeightForWidth(calkowanie->sizePolicy().hasHeightForWidth());
-        calkowanie->setSizePolicy(sizePolicy);
-        calkowanie->setMinimumSize(QSize(160, 30));
-        calkowanie->setEditable(false);
-
-        horizontalLayout_9->addWidget(calkowanie);
-
-
-        gridLayout_4->addLayout(horizontalLayout_9, 3, 0, 1, 1);
-
-        resetPamieciCalki = new QPushButton(regulatorPID);
-        resetPamieciCalki->setObjectName("resetPamieciCalki");
-        sizePolicy.setHeightForWidth(resetPamieciCalki->sizePolicy().hasHeightForWidth());
-        resetPamieciCalki->setSizePolicy(sizePolicy);
-        resetPamieciCalki->setMinimumSize(QSize(300, 30));
-
-        gridLayout_4->addWidget(resetPamieciCalki, 4, 0, 1, 1);
-
-
-        gridLayout_3->addWidget(regulatorPID, 1, 0, 1, 1);
+        gridLayout_3->addWidget(ustawieniaARX, 3, 0, 1, 1);
 
         generator = new QGroupBox(ustawienia);
         generator->setObjectName("generator");
@@ -360,16 +259,120 @@ public:
 
         gridLayout_3->addWidget(generator, 2, 0, 1, 1);
 
-        ustawieniaARX = new QPushButton(ustawienia);
-        ustawieniaARX->setObjectName("ustawieniaARX");
-        QSizePolicy sizePolicy1(QSizePolicy::Policy::Preferred, QSizePolicy::Policy::Fixed);
-        sizePolicy1.setHorizontalStretch(0);
-        sizePolicy1.setVerticalStretch(0);
-        sizePolicy1.setHeightForWidth(ustawieniaARX->sizePolicy().hasHeightForWidth());
-        ustawieniaARX->setSizePolicy(sizePolicy1);
-        ustawieniaARX->setMinimumSize(QSize(330, 60));
+        regulatorPID = new QGroupBox(ustawienia);
+        regulatorPID->setObjectName("regulatorPID");
+        regulatorPID->setMinimumSize(QSize(300, 190));
+        gridLayout_4 = new QGridLayout(regulatorPID);
+        gridLayout_4->setObjectName("gridLayout_4");
+        horizontalLayout_6 = new QHBoxLayout();
+        horizontalLayout_6->setObjectName("horizontalLayout_6");
+        StalaCalkowania = new QLabel(regulatorPID);
+        StalaCalkowania->setObjectName("StalaCalkowania");
 
-        gridLayout_3->addWidget(ustawieniaARX, 3, 0, 1, 1);
+        horizontalLayout_6->addWidget(StalaCalkowania);
+
+        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_6->addItem(horizontalSpacer_4);
+
+        stalaCalkowania = new QDoubleSpinBox(regulatorPID);
+        stalaCalkowania->setObjectName("stalaCalkowania");
+        sizePolicy.setHeightForWidth(stalaCalkowania->sizePolicy().hasHeightForWidth());
+        stalaCalkowania->setSizePolicy(sizePolicy);
+        stalaCalkowania->setMinimumSize(QSize(100, 30));
+        stalaCalkowania->setKeyboardTracking(false);
+        stalaCalkowania->setDecimals(1);
+
+        horizontalLayout_6->addWidget(stalaCalkowania);
+
+
+        gridLayout_4->addLayout(horizontalLayout_6, 1, 0, 1, 1);
+
+        resetPamieciCalki = new QPushButton(regulatorPID);
+        resetPamieciCalki->setObjectName("resetPamieciCalki");
+        sizePolicy.setHeightForWidth(resetPamieciCalki->sizePolicy().hasHeightForWidth());
+        resetPamieciCalki->setSizePolicy(sizePolicy);
+        resetPamieciCalki->setMinimumSize(QSize(300, 30));
+
+        gridLayout_4->addWidget(resetPamieciCalki, 4, 0, 1, 1);
+
+        horizontalLayout_9 = new QHBoxLayout();
+        horizontalLayout_9->setObjectName("horizontalLayout_9");
+        Calkowanie = new QLabel(regulatorPID);
+        Calkowanie->setObjectName("Calkowanie");
+
+        horizontalLayout_9->addWidget(Calkowanie);
+
+        horizontalSpacer_7 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_9->addItem(horizontalSpacer_7);
+
+        calkowanie = new QComboBox(regulatorPID);
+        calkowanie->addItem(QString());
+        calkowanie->addItem(QString());
+        calkowanie->setObjectName("calkowanie");
+        sizePolicy.setHeightForWidth(calkowanie->sizePolicy().hasHeightForWidth());
+        calkowanie->setSizePolicy(sizePolicy);
+        calkowanie->setMinimumSize(QSize(160, 30));
+        calkowanie->setEditable(false);
+
+        horizontalLayout_9->addWidget(calkowanie);
+
+
+        gridLayout_4->addLayout(horizontalLayout_9, 3, 0, 1, 1);
+
+        horizontalLayout_7 = new QHBoxLayout();
+        horizontalLayout_7->setObjectName("horizontalLayout_7");
+        StalaRozniczkowania = new QLabel(regulatorPID);
+        StalaRozniczkowania->setObjectName("StalaRozniczkowania");
+
+        horizontalLayout_7->addWidget(StalaRozniczkowania);
+
+        horizontalSpacer_5 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_7->addItem(horizontalSpacer_5);
+
+        stalaRozniczkowania = new QDoubleSpinBox(regulatorPID);
+        stalaRozniczkowania->setObjectName("stalaRozniczkowania");
+        sizePolicy.setHeightForWidth(stalaRozniczkowania->sizePolicy().hasHeightForWidth());
+        stalaRozniczkowania->setSizePolicy(sizePolicy);
+        stalaRozniczkowania->setMinimumSize(QSize(100, 30));
+        stalaRozniczkowania->setKeyboardTracking(false);
+        stalaRozniczkowania->setDecimals(1);
+        stalaRozniczkowania->setSingleStep(0.100000000000000);
+
+        horizontalLayout_7->addWidget(stalaRozniczkowania);
+
+
+        gridLayout_4->addLayout(horizontalLayout_7, 2, 0, 1, 1);
+
+        horizontalLayout_5 = new QHBoxLayout();
+        horizontalLayout_5->setObjectName("horizontalLayout_5");
+        Wzmocnienie = new QLabel(regulatorPID);
+        Wzmocnienie->setObjectName("Wzmocnienie");
+
+        horizontalLayout_5->addWidget(Wzmocnienie);
+
+        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_5->addItem(horizontalSpacer_3);
+
+        wzmocnienie = new QDoubleSpinBox(regulatorPID);
+        wzmocnienie->setObjectName("wzmocnienie");
+        sizePolicy.setHeightForWidth(wzmocnienie->sizePolicy().hasHeightForWidth());
+        wzmocnienie->setSizePolicy(sizePolicy);
+        wzmocnienie->setMinimumSize(QSize(100, 30));
+        wzmocnienie->setKeyboardTracking(false);
+        wzmocnienie->setDecimals(1);
+        wzmocnienie->setSingleStep(0.100000000000000);
+
+        horizontalLayout_5->addWidget(wzmocnienie);
+
+
+        gridLayout_4->addLayout(horizontalLayout_5, 0, 0, 1, 1);
+
+
+        gridLayout_3->addWidget(regulatorPID, 1, 0, 1, 1);
 
         symulacja = new QGroupBox(ustawienia);
         symulacja->setObjectName("symulacja");
@@ -478,13 +481,21 @@ public:
 
         gridLayout_3->addWidget(symulacja, 0, 0, 1, 1);
 
-        wykresSinus = new QCustomPlot(centralwidget);
-        wykresSinus->setObjectName("wykresSinus");
-        wykresSinus->setGeometry(QRect(410, 40, 521, 271));
+
+        formLayout->setWidget(0, QFormLayout::ItemRole::LabelRole, ustawienia);
+
+        wykresProsto = new QCustomPlot(centralwidget);
+        wykresProsto->setObjectName("wykresProsto");
+        sizePolicy.setHeightForWidth(wykresProsto->sizePolicy().hasHeightForWidth());
+        wykresProsto->setSizePolicy(sizePolicy);
+        wykresProsto->setMinimumSize(QSize(0, 0));
+
+        formLayout->setWidget(0, QFormLayout::ItemRole::FieldRole, wykresProsto);
+
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName("menubar");
-        menubar->setGeometry(QRect(0, 0, 1068, 25));
+        menubar->setGeometry(QRect(0, 0, 1344, 25));
         MainWindow->setMenuBar(menubar);
         statusbar = new QStatusBar(MainWindow);
         statusbar->setObjectName("statusbar");
@@ -499,16 +510,7 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "MainWindow", nullptr));
         ustawienia->setTitle(QString());
-        regulatorPID->setTitle(QCoreApplication::translate("MainWindow", "Regulator PID", nullptr));
-        Wzmocnienie->setText(QCoreApplication::translate("MainWindow", "Wzmocnienie k", nullptr));
-        StalaCalkowania->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a ca\305\202kowanie Ti", nullptr));
-        StalaRozniczkowania->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a r\303\263\305\274niczkowania Td", nullptr));
-        Calkowanie->setText(QCoreApplication::translate("MainWindow", "Ca\305\202kowanie", nullptr));
-        calkowanie->setItemText(0, QCoreApplication::translate("MainWindow", "Sta\305\202a przed sum\304\205", nullptr));
-        calkowanie->setItemText(1, QCoreApplication::translate("MainWindow", "Sta\305\202a pod sum\304\205", nullptr));
-
-        calkowanie->setCurrentText(QCoreApplication::translate("MainWindow", "Sta\305\202a przed sum\304\205", nullptr));
-        resetPamieciCalki->setText(QCoreApplication::translate("MainWindow", "Resetuj pami\304\231\304\207 ca\305\202ki", nullptr));
+        ustawieniaARX->setText(QCoreApplication::translate("MainWindow", "Ustawienia ARX", nullptr));
         generator->setTitle(QCoreApplication::translate("MainWindow", "Generator", nullptr));
         Sygnal->setText(QCoreApplication::translate("MainWindow", "Sygna\305\202", nullptr));
         sygnal->setItemText(0, QCoreApplication::translate("MainWindow", "Prostok\304\205tny", nullptr));
@@ -518,7 +520,16 @@ public:
         Okres->setText(QCoreApplication::translate("MainWindow", "Okres [s]", nullptr));
         Wypelnienie->setText(QCoreApplication::translate("MainWindow", "Wypelnienie", nullptr));
         Stala->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a sk\305\202adowa", nullptr));
-        ustawieniaARX->setText(QCoreApplication::translate("MainWindow", "Ustawienia ARX", nullptr));
+        regulatorPID->setTitle(QCoreApplication::translate("MainWindow", "Regulator PID", nullptr));
+        StalaCalkowania->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a ca\305\202kowanie Ti", nullptr));
+        resetPamieciCalki->setText(QCoreApplication::translate("MainWindow", "Resetuj pami\304\231\304\207 ca\305\202ki", nullptr));
+        Calkowanie->setText(QCoreApplication::translate("MainWindow", "Ca\305\202kowanie", nullptr));
+        calkowanie->setItemText(0, QCoreApplication::translate("MainWindow", "Sta\305\202a przed sum\304\205", nullptr));
+        calkowanie->setItemText(1, QCoreApplication::translate("MainWindow", "Sta\305\202a pod sum\304\205", nullptr));
+
+        calkowanie->setCurrentText(QCoreApplication::translate("MainWindow", "Sta\305\202a przed sum\304\205", nullptr));
+        StalaRozniczkowania->setText(QCoreApplication::translate("MainWindow", "Sta\305\202a r\303\263\305\274niczkowania Td", nullptr));
+        Wzmocnienie->setText(QCoreApplication::translate("MainWindow", "Wzmocnienie k", nullptr));
         symulacja->setTitle(QCoreApplication::translate("MainWindow", "Symulacja", nullptr));
         Interwal->setText(QCoreApplication::translate("MainWindow", "Interwal [ms]", nullptr));
         Okno->setText(QCoreApplication::translate("MainWindow", "Okno obserwacji [s]", nullptr));

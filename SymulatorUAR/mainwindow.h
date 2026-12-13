@@ -23,6 +23,8 @@ public:
 
 private slots:
     void onUstawieniaARX();
+    void onKrokWykonany(const Uslugi::wynikiSymulacji& wyniki);
+
 
 private:
     void zmianaSymulacja();
@@ -31,10 +33,14 @@ private:
     void pokazPID();
     void zmianaGenerator();
     void pokazGenerator();
+
+    void konfigurujWykres();
+    void aktualizujSkalePionowa();
+    void wyczyscWykres();
+
     Uslugi m_uslugi;
     Ui::MainWindow *ui;
     UstawieniaARX* m_ARX = nullptr;
-    ZegarSymulacji* m_zegar = nullptr;
-    RegulatorPID* m_PID = nullptr;
+    double m_czasS = 0.0;
 };
 #endif // MAINWINDOW_H
